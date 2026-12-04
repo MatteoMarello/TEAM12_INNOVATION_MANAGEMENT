@@ -1,0 +1,9 @@
+# Use a GPU runtime with torch >= 2.6 already installed (do not reinstall CUDA blindly).
+transformers==5.23.0
+sentence-transformers==5.1.2
+scikit-learn==1.7.2
+accelerate>=1.0,<2
+pandas>=2.2,<3
+huggingface-hub>=0.34,<1
+joblib>=1.4,<2
+# Optional (only if you enable quantized=True for Qwen): bitsandbytes>=0.45,<1

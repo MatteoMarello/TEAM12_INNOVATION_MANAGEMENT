@@ -1,0 +1,68 @@
+{
+  "total": 159187,
+  "label_counts": {
+    "IRRELEVANT": 99495,
+    "ENABLING": 39825,
+    "CORE": 19730,
+    "PENDING_EVIDENCE": 137
+  },
+  "primary_relevant": 57283,
+  "primary_core": 17975,
+  "by_stratum": {
+    "S1_new_heat_storage_no_electric_cpc": {
+      "n": 23959,
+      "relevant": 2332,
+      "primary": 60
+    },
+    "S2_new_storage_plus_renewables_Y02E70_30": {
+      "n": 14978,
+      "relevant": 3598,
+      "primary": 3598
+    },
+    "S3_new_direct_other": {
+      "n": 15279,
+      "relevant": 6738,
+      "primary": 6738
+    },
+    "S4_new_broad_grid_only": {
+      "n": 35407,
+      "relevant": 3541,
+      "primary": 3541
+    },
+    "S5_new_keyword_only": {
+      "n": 10706,
+      "relevant": 4768,
+      "primary": 4768
+    },
+    "S6_original_V2_base": {
+      "n": 58858,
+      "relevant": 38578,
+      "primary": 38578
+    }
+  },
+  "decision_sources": {
+    "student_patentsberta_ft_flagged_unreviewed": 123139,
+    "student_patentsberta_ft": 34216,
+    "reused_prior_label_identical_evidence": 1293,
+    "student_qwen_checked": 402,
+    "PENDING_EVIDENCE": 137
+  },
+  "needs_human_review": 2445,
+  "qwen_role": "flag",
+  "qwen_reviewed": 402,
+  "relevant_by_route": {
+    "original_V2": 38578,
+    "expanded_direct": 45450,
+    "expanded_broad_grid": 11053,
+    "expanded_title": 13582,
+    "expanded_abstract": 19073
+  },
+  "new_only_relevant": 20977,
+  "dani_rule_selected": 24255,
+  "blind_sample": {
+    "simple_random": 150,
+    "targeted": 100
+  },
+  "validation_status": "AI-assisted provisional; not independently human-validated on PROD",
+  "utc": "2026-12-04T02:46:22"
+}

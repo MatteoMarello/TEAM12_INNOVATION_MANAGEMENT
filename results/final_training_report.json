@@ -1,0 +1,162 @@
+{
+  "model": "patentsberta_ft_cpc",
+  "params": {
+    "model_key": "patentsberta_ft_cpc",
+    "base_model": "AI-Growth-Lab/PatentSBERTa",
+    "with_cpc": true,
+    "max_len": 384,
+    "temperature": 1.5000526691509601,
+    "relevance_thresholds": {
+      "0.9": 0.36203429102897644,
+      "0.95": 0.1696469485759735,
+      "0.97": 0.1293761134147644
+    },
+    "default_threshold_key": "0.95",
+    "classes": [
+      "CORE",
+      "ENABLING",
+      "IRRELEVANT"
+    ],
+    "teacher_origin": "verified_4070+qwen_prod_sample(209x2)",
+    "train_n": 3491,
+    "cal_n": 771,
+    "label_note": "Teacher labels = AI (GPT/Claude/Codex) supervision; thresholds calibrated against teacher labels, not human truth."
+  },
+  "calibration": {
+    "0.9": {
+      "accuracy": 0.7938,
+      "macro_f1": 0.7709,
+      "binary_precision": 0.7912,
+      "binary_recall": 0.9045,
+      "binary_f1": 0.8441,
+      "binary_f2": 0.8794
+    },
+    "0.95": {
+      "accuracy": 0.7639,
+      "macro_f1": 0.746,
+      "binary_precision": 0.738,
+      "binary_recall": 0.9547,
+      "binary_f1": 0.8325,
+      "binary_f2": 0.9017
+    },
+    "0.97": {
+      "accuracy": 0.738,
+      "macro_f1": 0.7209,
+      "binary_precision": 0.7078,
+      "binary_recall": 0.9714,
+      "binary_f1": 0.8189,
+      "binary_f2": 0.904
+    },
+    "argmax": {
+      "accuracy": 0.7899,
+      "macro_f1": 0.7667,
+      "binary_precision": 0.809,
+      "binary_recall": 0.8592,
+      "binary_f1": 0.8333,
+      "binary_f2": 0.8487
+    }
+  },
+  "reference300_diagnostic": {
+    "0.9": {
+      "accuracy": 0.79,
+      "macro_f1": 0.7633,
+      "binary_precision": 0.8256,
+      "binary_recall": 0.8503,
+      "binary_f1": 0.8378,
+      "binary_f2": 0.8452,
+      "confusion": [
+        [
+          19,
+          6,
+          5
+        ],
+        [
+          2,
+          115,
+          20
+        ],
+        [
+          4,
+          26,
+          103
+        ]
+      ]
+    },
+    "0.95": {
+      "accuracy": 0.76,
+      "macro_f1": 0.7391,
+      "binary_precision": 0.7653,
+      "binary_recall": 0.8982,
+      "binary_f1": 0.8264,
+      "binary_f2": 0.8681,
+      "confusion": [
+        [
+          20,
+          7,
+          3
+        ],
+        [
+          2,
+          121,
+          14
+        ],
+        [
+          6,
+          40,
+          87
+        ]
+      ]
+    },
+    "0.97": {
+      "accuracy": 0.7033,
+      "macro_f1": 0.683,
+      "binary_precision": 0.7023,
+      "binary_recall": 0.9042,
+      "binary_f1": 0.7906,
+      "binary_f2": 0.855,
+      "confusion": [
+        [
+          20,
+          7,
+          3
+        ],
+        [
+          2,
+          122,
+          13
+        ],
+        [
+          9,
+          55,
+          69
+        ]
+      ]
+    },
+    "argmax": {
+      "accuracy": 0.8033,
+      "macro_f1": 0.7734,
+      "binary_precision": 0.8766,
+      "binary_recall": 0.8084,
+      "binary_f1": 0.8411,
+      "binary_f2": 0.8212,
+      "confusion": [
+        [
+          19,
+          6,
+          5
+        ],
+        [
+          2,
+          108,
+          27
+        ],
+        [
+          4,
+          15,
+          114
+        ]
+      ]
+    }
+  },
+  "warning": "ref300 is a historical, non-independent diagnostic (rulebook overlap); not used for selection or calibration."
+}

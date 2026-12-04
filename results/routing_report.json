@@ -1,0 +1,33 @@
+{
+  "threshold": 0.21085111796855927,
+  "band": [
+    0.15273115038871765,
+    0.9266368746757507
+  ],
+  "cal": {
+    "n_cal": 771,
+    "cal_rel_rate": 0.543450064850843
+  },
+  "ood_threshold": 0.679975152015686,
+  "n": 159187,
+  "reusable": 1293,
+  "missing_both": 137,
+  "flagged": 123455,
+  "flag_counts": {
+    "uncertain_band": 54001,
+    "model_disagreement": 38722,
+    "ood_low_similarity": 63264,
+    "rare_cpc_subclass": 30258,
+    "non_english": 4757,
+    "missing_abstract": 959,
+    "prior_label_conflict": 315,
+    "dani_disagreement": 45018,
+    "random_audit_1pct": 1672
+  },
+  "student_label_counts": {
+    "IRRELEVANT": 98996,
+    "ENABLING": 39246,
+    "CORE": 19515
+  },
+  "utc": "2026-12-04T02:45:50"
+}

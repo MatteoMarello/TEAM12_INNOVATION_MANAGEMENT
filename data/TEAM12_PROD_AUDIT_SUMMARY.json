@@ -1,0 +1,76 @@
+{
+  "status": "ALL_THREE_ROUTES_EXHAUSTED",
+  "environment": "PROD",
+  "snapshot": "prod_audit_01",
+  "completed_utc": "2026-12-03T13:58:32.618207+00:00",
+  "query_v2": {
+    "cpc": [
+      "H02J3/28",
+      "H02J3/30",
+      "H02J3/32",
+      "H02J15/",
+      "H01M8/188"
+    ],
+    "keywords": [
+      "utility-scale energy storage",
+      "grid-scale energy storage",
+      "battery energy storage system",
+      "stationary energy storage",
+      "grid-connected energy storage",
+      "electricity grid energy storage",
+      "grid connected energy storage",
+      "grid energy storage",
+      "grid-scale battery",
+      "utility-scale battery",
+      "battery storage power station",
+      "energy storage power station",
+      "bulk energy storage",
+      "long duration energy storage",
+      "long-duration energy storage",
+      "pumped hydro storage",
+      "pumped storage hydro",
+      "compressed air energy storage",
+      "liquid air energy storage",
+      "redox flow battery",
+      "grid storage system",
+      "grid energy storage system"
+    ]
+  },
+  "test_baseline_csv_sha256": "383eb1cc2a4f5d682e1ac5119dc31ba18e05cbfda0c42143b88baf98b8abbdc9",
+  "test_baseline_families": 5317,
+  "prod_candidate_families": 58858,
+  "prod_test_overlap_potentially_reusable": 5301,
+  "new_prod_candidate_families": 53557,
+  "test_ids_not_retrieved_in_prod": 16,
+  "prod_to_test_ratio": 11.0698,
+  "route_counts": {
+    "cpc": 50335,
+    "title": 9208,
+    "abstract": 13407
+  },
+  "prod_source_channels": {
+    "cpc_only": 44897,
+    "keyword_only": 8523,
+    "both": 5438
+  },
+  "new_source_channels": {
+    "cpc_only": 40477,
+    "keyword_only": 8041,
+    "both": 5039
+  },
+  "independent_count_verification": false,
+  "notes": [
+    "Only DOCDB IDs exported; no LLM inference or abstract downloads.",
+    "Same V2 search predicates as historical TEST extraction.",
+    "Counts apply to the observed PROD edition and this query, not all relevant global patents.",
+    "Overlap is potentially reusable; compare source evidence and policy before reusing labels.",
+    "New IDs are candidates, not proven relevant patents.",
+    "TEST-only IDs can reflect edition differences, source changes or search differences; do not silently discard."
+  ],
+  "csv_sha256": {
+    "TEAM12_PROD_ALL_IDS.csv": "7308f5c0dbb9277fe4df692b5b3693e648f3d5634bb39b0b230bdade740e0ba6",
+    "TEAM12_PROD_NEW_IDS.csv": "4b8f899cab17a1b83ba89f047f2a0c328ea5d8990add6536d30995cd48e80f18",
+    "TEAM12_PROD_ALREADY_CLASSIFIED_IDS.csv": "6cc365ffe45c82f7ae5e2efe9b1187c5460dc407e1cf3ca62ed152673e77dcc1",
+    "TEAM12_TEST_NOT_FOUND_IN_PROD_IDS.csv": "67f41d5959d5b1f3c35368279c7b62427c932a37a845b31ac42184abe2cc6ff4"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "round": 3,
+  "probe": {
+    "n": 8000,
+    "predicted_relevant_share": 0.3361,
+    "uncertain_band_share": 0.3172,
+    "ood_share_vs_training_bank": 0.3533,
+    "routed_share": 0.6064
+  },
+  "prodeval_vs_teacher": {
+    "n": 600,
+    "weighted_binary_agreement": 0.8344,
+    "by_stratum": {
+      "S1_heat_no_elec": {
+        "student_rel": 0.01,
+        "teacher_rel": 0.03,
+        "agree": 0.98
+      },
+      "S2_storage_plus_renewables": {
+        "student_rel": 0.17,
+        "teacher_rel": 0.28,
+        "agree": 0.85
+      },
+      "S3_direct_other": {
+        "student_rel": 0.34,
+        "teacher_rel": 0.28,
+        "agree": 0.78
+      },
+      "S4_broad_grid_only": {
+        "student_rel": 0.09,
+        "teacher_rel": 0.16,
+        "agree": 0.87
+      },
+      "S5_keyword_only": {
+        "student_rel": 0.35,
+        "teacher_rel": 0.31,
+        "agree": 0.72
+      },
+      "S6_original_V2": {
+        "student_rel": 0.59,
+        "teacher_rel": 0.63,
+        "agree": 0.78
+      }
+    },
+    "note": "agreement with the LLM teacher, not verified accuracy"
+  },
+  "ref_test_human": {
+    "accuracy": 0.76,
+    "macro_f1": 0.7405,
+    "binary_precision": 0.7732,
+    "binary_recall": 0.9036,
+    "binary_f1": 0.8333,
+    "confusion": [
+      [
+        9,
+        5,
+        1
+      ],
+      [
+        1,
+        60,
+        7
+      ],
+      [
+        1,
+        21,
+        45
+      ]
+    ]
+  },
+  "ref_dev_human": {
+    "accuracy": 0.7733,
+    "macro_f1": 0.7306,
+    "binary_precision": 0.8256,
+    "binary_recall": 0.8452,
+    "binary_f1": 0.8353,
+    "confusion": [
+      [
+        8,
+        5,
+        2
+      ],
+      [
+        1,
+        57,
+        11
+      ],
+      [
+        2,
+        13,
+        51
+      ]
+    ]
+  },
+  "teacher_cal_AI": {
+    "accuracy": 0.7873,
+    "macro_f1": 0.7581,
+    "binary_precision": 0.7658,
+    "binary_recall": 0.9523,
+    "binary_f1": 0.8489,
+    "confusion": [
+      [
+        56,
+        16,
+        5
+      ],
+      [
+        6,
+        321,
+        15
+      ],
+      [
+        25,
+        97,
+        230
+      ]
+    ]
+  }
+}

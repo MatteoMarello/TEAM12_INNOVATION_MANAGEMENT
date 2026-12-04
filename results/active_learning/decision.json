@@ -1,0 +1,15 @@
+{
+ "adopted_round": 1,
+ "model_dir": "/content/al/round1/model",
+ "candidates": [
+  [
+   0.8048,
+   0
+  ],
+  [
+   0.8245,
+   1
+  ]
+ ],
+ "rule": "Adopt the active-learning round model by a pre-registered rule (ref_test is never used to decide).\nCandidate if, vs round 0: teacher-cal binary F1 >= -0.01, ref_dev macro-F1 >= -0.02, ref_dev binary recall >= -0.02.\nAmong candidates (incl. round 0) pick the highest PRODEVAL weighted agreement with the teacher; ties -> later round."
+}
