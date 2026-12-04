@@ -1,0 +1,7 @@
+{
+ "created_utc": "2026-12-04T10:07:56.460865+00:00",
+ "sample": "250 simple random PROD families, excluded: teacher 4070, ref300, TEST originals, AL accepted labels (3 rounds), Qwen PROD sample, PRODEVAL, previous blind250, reused/pending/qwen-checked; + 30 hidden overlap items from previous blind random150 for inter-annotator agreement; seed 20261204",
+ "annotator": "Claude (AI) following ASTRA V4 policy, blind to all model predictions; this is AI annotation, not human verification",
+ "recalibration_rule": "Each method re-tuned ONLY on the previous 250 user-annotated blind sample: ours = threshold on p_relevant in grid 0.05..0.50 step 0.005 maximizing F1 (ties -> lower threshold); Luca = his own grid and selection rule (max F1, then balanced acc, precision); Dani = his own T2 grid (sim 0.60..0.85, margin 0.025..0.175) maximizing F1. Primary comparison = F1 on the 250 new families with recalibrated settings; original settings also reported.",
+ "primary_metric": "binary F1 (CORE+ENABLING vs IRRELEVANT), paired bootstrap 5000"
+}

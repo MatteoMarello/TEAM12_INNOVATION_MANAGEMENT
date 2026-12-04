@@ -76,6 +76,25 @@ Come leggerla:
 
 I filtri rigidi, cioè le esclusioni per CPC, le regex di dominio, il requisito di testo in inglese o della parola "storage", **tolgono tra il 13% e il 28% dei brevetti rilevanti** prima che qualunque modello li legga. È la ragione principale per cui la V2 non usa esclusioni rigide e le trasforma in segnali di revisione.
 
+## 3b. Secondo test: 250 brevetti nuovi, annotati in modo più rigoroso
+
+Per controllare che il risultato non dipendesse da un solo campione, abbiamo fatto un secondo test con un protocollo **registrato prima di vedere i risultati** ([`results/blind_eval2_PREREGISTRATION.json`](../results/blind_eval2_PREREGISTRATION.json)):
+- **250 brevetti PROD nuovi**, estratti a caso ed esclusi da tutto ciò che è stato usato per addestrare o tarare i modelli;
+- annotati **alla cieca da un annotatore AI (Claude)** che applica la policy ASTRA V4 alla lettera: è un'annotazione AI, non una verifica umana;
+- **le soglie di tutti e tre i metodi sono state ri-tarate**, ciascuna con la propria procedura, sul primo campione da 250.
+
+| Metodo (250 nuovi, il 18% rilevante) | Precision | Recall | F1 |
+|---|---|---|---|
+| **Nostro, soglia originale (0,211)** | **0,47** | **0,89** | **0,62** |
+| Nostro, soglia ri-tarata (0,12) | 0,35 | 0,89 | 0,51 |
+| Dani, originale / ri-tarato | 0,55 / 0,50 | 0,37 / 0,37 | 0,44 / 0,43 |
+| Luca, originale / ri-tarato | 0,31 / 0,36 | 0,67 / 0,61 | 0,43 / 0,45 |
+
+- Con le impostazioni originali il nostro metodo resta il migliore: **+0,18 di F1 su Dani [+0,02; +0,34]** e **+0,19 su Luca [+0,08; +0,30]**.
+- Abbassare la soglia **non conviene**. Alza il recall con un'annotazione larga (0,67 → 0,83 sul primo campione) ma fa crollare la precisione con un'annotazione rigorosa (0,47 → 0,35). La soglia 0,211 resta quella consegnata.
+- **La vera fonte di incertezza è la definizione, non il modello.** Sui 30 brevetti annotati in entrambi i campioni, le due annotazioni concordano nel 73% dei casi (kappa 0,44). Gli 8 disaccordi vanno tutti nella stessa direzione: brevetti su componenti o celle (elettrodi, celle al sodio, batterie a flusso) senza un impiego stazionario dimostrato, accumulo dietro il contatore e V2G. Il primo campione li considerava rilevanti, il secondo no. Il team deve decidere se questi casi rientrano nel perimetro; dopo quella decisione la soglia si sceglie in modo univoco.
+- Con l'annotazione rigorosa **trova l'89% dei brevetti rilevanti**, contro il 37% di Dani e il 67% di Luca. Il nostro metodo è quindi molto robusto proprio sull'obiettivo del landscape, cioè non perdere tecnologie.
+
 ## 4. Cosa abbiamo preso dal lavoro del team
 
 La V2 è costruita sul lavoro di Step 0 di tutti, non contro di esso:

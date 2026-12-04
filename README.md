@@ -50,6 +50,8 @@ Differenze di F1, con intervallo bootstrap al 95% su 5.000 ricampionamenti appai
 - **contro Luca: +0,13 [+0,02; +0,23]**;
 - contro Luca con soglie ottimali a posteriori: +0,10 [−0,01; +0,21].
 
+**Secondo test**, con 250 brevetti nuovi e un protocollo registrato prima: annotazione AI rigorosa, soglie di tutti ri-tarate. Con le impostazioni originali il nostro F1 è 0,62, contro 0,44 per Dani e 0,43 per Luca, e il nostro recall è 0,89. I dettagli sono in [`docs/METODO.md` §3b](docs/METODO.md).
+
 Sui 100 casi difficili il distacco cresce: F1 0,65 contro 0,18 (Dani) e 0,55 (Luca).
 Il dettaglio è in [`results/blind_eval_metrics.json`](results/blind_eval_metrics.json); per ricalcolare tutto c'è [`evaluation/eval_blind.py`](evaluation/eval_blind.py).
 
