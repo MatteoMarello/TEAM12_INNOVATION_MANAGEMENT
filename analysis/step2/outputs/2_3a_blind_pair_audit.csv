@@ -1,0 +1,5 @@
+,judged pairs (merged before the fixes),judged pairs (merged before the fixes),judged pairs (merged before the fixes),pairs still merged with the final rules,pairs still merged with the final rules,judged pairs (merged before the fixes),pairs still merged with the final rules
+verdict,DIFFERENT,SAME,UNSURE,SAME,UNSURE,precision (SAME / all),precision (SAME / all)
+layer,,,,,,,
+layer 2 · brand key,14,59,7,58,3,0.74,0.95
+layer 3 · sector group,4,72,4,72,2,0.9,0.97

@@ -1,0 +1,16 @@
+segment,old_strict,old_lenient,old_n,new_strict,new_lenient,new_n,random_sample_judge,random_sample_rules,recall,precision_random
+Battery energy storage (any chemistry),0.5,1.0,12.0,0.5,1.0,12.0,44,51,0.955,0.824
+Battery management & state estimation,0.417,0.75,12.0,0.429,0.857,7.0,10,8,0.7,0.875
+Compressed / liquid air,0.833,1.0,12.0,0.833,1.0,12.0,15,14,0.933,1.0
+EV charging & V2G,0.833,0.917,12.0,0.833,0.917,12.0,8,11,1.0,0.727
+Flow batteries,0.917,1.0,12.0,0.917,1.0,12.0,16,19,1.0,0.842
+Grid control & energy management,0.667,1.0,12.0,0.667,1.0,12.0,68,65,0.779,0.815
+Hydrogen / power-to-X,0.583,0.75,12.0,0.667,1.0,6.0,8,8,0.875,0.875
+Lithium-ion batteries,0.25,0.75,12.0,0.3,0.9,10.0,5,5,0.8,0.8
+Mechanical: flywheel & gravity,0.917,1.0,12.0,0.917,1.0,12.0,13,14,0.923,0.857
+"Power conversion (PCS, inverters)",0.417,1.0,12.0,0.417,1.0,12.0,29,30,0.828,0.8
+Pumped hydro,0.5,0.583,12.0,0.5,0.625,8.0,5,6,1.0,0.833
+Safety & thermal management,0.25,0.583,12.0,0.286,0.857,7.0,11,10,0.727,0.8
+Sodium & other non-lithium batteries,0.417,0.583,12.0,0.625,0.75,8.0,3,2,0.333,0.5
+Supercapacitors,0.167,0.583,12.0,0.4,0.8,5.0,5,5,0.8,0.8
+Thermal & Carnot batteries,0.583,0.833,12.0,0.667,1.0,9.0,5,5,0.8,0.8

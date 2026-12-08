@@ -1,0 +1,135 @@
+entity,display_name,type,country,families_2020_23,share_of_sector_pct,families_2016_19,growth_pct,first_sector_year,status,first_patent_ever,main_segments
+CHINA TIANYING,CHINA TIANYING,firm,CN,35,0.1852734106188132,0,,2022,entrant,2015,Mechanical: flywheel & gravity + Grid control & energy management
+8ME,8ME NOVA,firm,US,27,0.14292520247737017,1,2600.0,2019,incumbent,2019,Grid control & energy management + Battery energy storage (any chemistry)
+SUNSHINE,SUNSHINE NEW ENERGY DEVELOPMENT,firm,CN,26,0.1376316764596898,0,,2021,entrant,2021,Grid control & energy management + Battery energy storage (any chemistry)
+HANGZHOU DEHAI,HANGZHOU DEHAI AIKE ENERGY TECHNOLOGY,firm,CN,23,0.12175109840664868,2,1050.0,2018,incumbent,2018,Battery energy storage (any chemistry) + Flow batteries
+BAIRANG,BAIRANG NEW ENERGY TECHNOLOGY,firm,CN,21,0.11116404637128792,0,,2022,entrant,2022,Compressed / liquid air + Thermal & Carnot batteries
+CANDELA,CANDELA NEW ENERGY TECHNOLOGY,firm,CN,21,0.11116404637128792,6,250.0,2018,incumbent,2017,Mechanical: flywheel & gravity + Grid control & energy management
+LIVA,LIVA POWER MANAGEMENT SYSTEMS,firm,DE,20,0.10587052035360754,0,,2020,entrant,2020,Flow batteries + Battery energy storage (any chemistry)
+SHANGHAI MAKESENS,SHANGHAI MAKESENS ENERGY STORAGE TECHNOLOGY,firm,CN,20,0.10587052035360754,0,,2021,entrant,2019,Battery energy storage (any chemistry) + Battery management & state estimation
+BEIJING HERUI,BEIJING HERUI ENERGY STORAGE TECHNOLOGY,firm,CN,19,0.10057699433592716,0,,2021,entrant,2020,Battery energy storage (any chemistry) + Flow batteries
+XECA,XECA ENERGY TECHNOLOGY,firm,CN,19,0.10057699433592716,0,,2021,entrant,2017,Compressed / liquid air + Grid control & energy management
+BEIJING HONGHUI,BEIJING HONGHUI INTERNATIONAL ENERGY TECHNOLOGY DEVELOPMENT,firm,CN,18,0.09528346831824679,11,63.63636363636365,2017,incumbent,2016,Mechanical: flywheel & gravity + Grid control & energy management
+JU AN ENERGY STORAGE WUHAN TECHNOLOGY,JU AN ENERGY STORAGE WUHAN TECHNOLOGY,firm,CN,17,0.08998994230056641,0,,2021,entrant,2021,Battery energy storage (any chemistry) + Flow batteries
+YUNCHU,YUNCHU NEW ENERGY TECHNOLOGY,firm,CN,17,0.08998994230056641,1,1600.0,2017,incumbent,2017,Battery energy storage (any chemistry) + Grid control & energy management
+HUACHI,HUACHI DONGNENG TECHNOLOGY,firm,CN,17,0.08998994230056641,0,,2020,entrant,2020,Mechanical: flywheel & gravity + Grid control & energy management
+HUA,HUA ENERGY NEW ENERGY,firm,CN,17,0.08998994230056641,1,1600.0,2018,incumbent,2018,"Grid control & energy management + Power conversion (PCS, inverters)"
+SUNLIGHT,SUNLIGHT POWER SOURCE,firm,CN,16,0.08469641628288603,0,,2021,entrant,2020,Battery energy storage (any chemistry) + Grid control & energy management
+GUOSHUI,GUOSHUI GROUP HUADE WIND POWER,firm,CN,16,0.08469641628288603,0,,2023,entrant,2023,Compressed / liquid air + Grid control & energy management
+ZHEJIANG ZHONGXIN,ZHEJIANG ZHONGXIN ELECTRIC POWER ENGINEERING CONSTRUCTION CO LTD AUTOMATION BRANCH,firm,CN,16,0.08469641628288603,12,33.33333333333333,2019,incumbent,2018,Grid control & energy management + Battery energy storage (any chemistry)
+JIANGSU WEIHENG,JIANGSU WEIHENG INTELLIGENT TECHNOLOGY,firm,CN,15,0.07940289026520565,0,,2020,entrant,2018,Battery energy storage (any chemistry) + Grid control & energy management
+SHENYANG WEIKONG,SHENYANG WEIKONG NEW ENERGY TECHNOLOGY,firm,CN,15,0.07940289026520565,0,,2020,entrant,2019,Mechanical: flywheel & gravity + Grid control & energy management
+BEIJING SHOTO,BEIJING SHOTO ENERGY STORAGE TECHNOLOGY,firm,CN,14,0.07410936424752528,2,600.0,2018,incumbent,2017,Grid control & energy management + Battery energy storage (any chemistry)
+SHANDONG WINDSUN,SHANDONG WINDSUN ELECTRONICS SCIENCE AND TECHNOLOGY,firm,CN,13,0.0688158382298449,3,333.3333333333333,2018,incumbent,2016,"Power conversion (PCS, inverters) + Grid control & energy management"
+FUJIAN CNTE,FUJIAN CNTE TECHNOLOGY,firm,CN,13,0.0688158382298449,0,,2021,entrant,2019,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
+BEIJING BORUI,BEIJING BORUI DINGNENG POWER TECHNOLOGY,firm,CN,12,0.06352231221216452,0,,2023,entrant,2023,Compressed / liquid air + Grid control & energy management
+DUNSHI,DUNSHI MAGNETIC ENERGY TECHNOLOGY,firm,CN,12,0.06352231221216452,5,140.0,2016,incumbent,2015,Mechanical: flywheel & gravity + Grid control & energy management
+SOLAR ENERGY STORAGE TECHNOLOGY,SOLAR ENERGY STORAGE TECHNOLOGY,firm,CN,12,0.06352231221216452,0,,2022,entrant,2021,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
+SUQIAN SHIDAI,SUQIAN SHIDAI ENERGY STORAGE TECHNOLOGY,firm,CN,12,0.06352231221216452,0,,2022,entrant,2022,Battery energy storage (any chemistry) + Flow batteries
+JIANGSU TIANHE,JIANGSU TIANHE ENERGY STORAGE,firm,CN,12,0.06352231221216452,1,1100.0,2019,incumbent,2016,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
+OPTIM,OPTIM NEW ENERGY,firm,CN,12,0.06352231221216452,1,1100.0,2019,incumbent,2019,Battery energy storage (any chemistry) + Battery management & state estimation
+HUAQIN,HUAQIN ENERGY STORAGE TECHNOLOGY,firm,CN,12,0.06352231221216452,5,140.0,2018,incumbent,2017,Battery energy storage (any chemistry) + Flow batteries
+SHENZHEN ECOFLOW,SHENZHEN ECOFLOW INNOVATION TECHNOLOGY,firm,CN,12,0.06352231221216452,0,,2023,entrant,2020,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
+SHENYANG VYCON,SHENYANG VYCON NEW ENERGY TECHNOLOGY,firm,CN,11,0.05822878619448415,8,37.5,2018,incumbent,2018,Mechanical: flywheel & gravity + Grid control & energy management
+HEPU,HEPU ENERGY ENVIRONMENT TECHNOLOGY,firm,CN,11,0.05822878619448415,15,-26.66666666666667,2016,incumbent,2016,Grid control & energy management + Thermal & Carnot batteries
+HUAZH,HUAZH KINETIC ENERGY SCIENCE AND TECHNOLOGY,firm,CN,11,0.05822878619448415,0,,2022,entrant,2022,"Mechanical: flywheel & gravity + Power conversion (PCS, inverters)"
+BEIJING LIANZHI,BEIJING LIANZHI HUINENG TECHNOLOGY,firm,CN,11,0.05822878619448415,0,,2021,entrant,2020,Grid control & energy management + Battery energy storage (any chemistry)
+HUANTAI,HUANTAI ENERGY STORAGE TECHNOLOGY,firm,CN,11,0.05822878619448415,0,,2022,entrant,2021,Flow batteries + Battery energy storage (any chemistry)
+BEIJING ZHONGRE,BEIJING ZHONGRE ENERGY TECHNOLOGY,firm,CN,10,0.05293526017680377,0,,2022,entrant,2017,Thermal & Carnot batteries + Battery energy storage (any chemistry)
+ENERGY DOME,ENERGY DOME,firm,IT,10,0.05293526017680377,2,400.0,2019,incumbent,2019,Thermal & Carnot batteries + Grid control & energy management
+ENERGY VAULT,ENERGY VAULT,firm,US,9,0.04764173415912339,2,350.0,2018,incumbent,2018,Mechanical: flywheel & gravity + Thermal & Carnot batteries
+YANGZHOU XIRONG,YANGZHOU XIRONG ENERGY STORAGE TECHNOLOGY,firm,CN,9,0.04764173415912339,0,,2022,entrant,2022,Battery energy storage (any chemistry) + Flow batteries
+SUZHOU JK ENERGY TECHNOLOGY,SUZHOU JK ENERGY TECHNOLOGY,firm,CN,9,0.04764173415912339,0,,2023,entrant,2016,Battery energy storage (any chemistry) + Battery management & state estimation
+BAOWU,BAOWU CLEAN ENERGY,firm,CN,9,0.04764173415912339,0,,2021,entrant,2020,Battery energy storage (any chemistry) + Flow batteries
+WEIJING,WEIJING ENERGY STORAGE TECHNOLOGY,firm,CN,9,0.04764173415912339,0,,2022,entrant,2021,Battery energy storage (any chemistry) + Flow batteries
+XI AN QIDIAN,XI AN QIDIAN ENERGY,firm,CN,9,0.04764173415912339,0,,2020,entrant,2019,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
+SHANGHAI RONGHE,SHANGHAI RONGHE YUANCHU ENERGY,firm,CN,9,0.04764173415912339,0,,2020,entrant,2020,Battery energy storage (any chemistry) + Grid control & energy management
+SHENZHEN HAICHEN,SHENZHEN HAICHEN ENERGY STORAGE CONTROL TECHNOLOGY,firm,CN,9,0.04764173415912339,0,,2023,entrant,2023,Battery energy storage (any chemistry) + Grid control & energy management
+NINGXIA BAOFENG,NINGXIA BAOFENG YUNENG TECHNOLOGY,firm,CN,8,0.042348208141443015,0,,2022,entrant,2022,Battery energy storage (any chemistry) + Safety & thermal management
+KAIFENG SHIDAI,KAIFENG SHIDAI NEW ENERGY TECHNOLOGY,firm,CN,8,0.042348208141443015,0,,2022,entrant,2022,Flow batteries + Battery energy storage (any chemistry)
+WENZHOU XINSHIDAI,WENZHOU XINSHIDAI ENERGY,firm,CN,8,0.042348208141443015,0,,2023,entrant,2022,Battery energy storage (any chemistry) + Flow batteries
+QINGDAO NENGFENG,QINGDAO NENGFENG ELECTRIC,firm,CN,8,0.042348208141443015,0,,2021,entrant,2020,Grid control & energy management + Battery energy storage (any chemistry)
+YANGGUANG,YANGGUANG ENERGY STORAGE TECHNOLOGY,firm,CN,8,0.042348208141443015,0,,2021,entrant,2020,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
+RONDO,RONDO ENERGY,firm,US,8,0.042348208141443015,1,700.0,2019,incumbent,2019,"Thermal & Carnot batteries + Power conversion (PCS, inverters)"
+BEIJING HUAENAN,BEIJING HUAENAN NEW SHARP CONTROL TECHNOLOGY,firm,CN,8,0.042348208141443015,0,,2021,entrant,2021,Grid control & energy management + Battery energy storage (any chemistry)
+SHANGHAI POWERSHARE,SHANGHAI POWERSHARE INFORMATION TECHNOLOGY,firm,CN,8,0.042348208141443015,0,,2021,entrant,2016,"Grid control & energy management + Power conversion (PCS, inverters)"
+SHENGYU,SHENGYU ELECTRIC,firm,CN,8,0.042348208141443015,0,,2021,entrant,2021,Safety & thermal management + Battery energy storage (any chemistry)
+SHANGHAI SHENNENG,SHANGHAI SHENNENG NEW POWER ENERGY STORAGE R AND D,firm,CN,8,0.042348208141443015,3,166.66666666666666,2019,incumbent,2019,Grid control & energy management + Battery energy storage (any chemistry)
+ZHONGLV,ZHONGLV ZHONGKE ENERGY STORAGE TECHNOLOGY,firm,CN,8,0.042348208141443015,0,,2023,entrant,2023,Compressed / liquid air + Grid control & energy management
+UESTC,UESTC,firm,CN,8,0.042348208141443015,0,,2022,entrant,2021,Grid control & energy management + Battery energy storage (any chemistry)
+RESPONSIBILITY,RESPONSIBILITY COMPANY FOR SALINIZATION OF MEDIUM SALT JINTAN,firm,CN,8,0.042348208141443015,0,,2020,entrant,2020,Battery energy storage (any chemistry) + Flow batteries
+ZHEJIANG SOLAX,ZHEJIANG SOLAX POWER NETWORK ENERGY TECHNOLOGY,firm,CN,7,0.03705468212376264,0,,2022,entrant,2017,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
+SVOLT,SVOLT ENERGY TECHNOLOGY,firm,CN,7,0.03705468212376264,0,,2020,entrant,2018,Battery energy storage (any chemistry) + Grid control & energy management
+HUAXIANG,HUAXIANG XIANGNENG TECHNOLOGY,firm,CN,7,0.03705468212376264,1,600.0,2019,incumbent,2019,Grid control & energy management + Battery energy storage (any chemistry)
+AMPEX,AMPEX NEW ENERGY,firm,CN,7,0.03705468212376264,0,,2021,entrant,2021,Battery energy storage (any chemistry) + Grid control & energy management
+TIG,TIG TECHNOLOGY,firm,CN,7,0.03705468212376264,0,,2021,entrant,2015,Supercapacitors + Grid control & energy management
+BODING,BODING ENERGY STORAGE TECHNOLOGY,firm,CN,7,0.03705468212376264,0,,2023,entrant,2023,Battery energy storage (any chemistry) + Safety & thermal management
+AULTON,AULTON NEW ENERGY AUTOMOTIVE TECHNOLOGY,firm,CN,7,0.03705468212376264,2,250.0,2019,incumbent,2016,Battery energy storage (any chemistry) + EV charging & V2G
+CMBLU,CMBLU ENERGY,firm,DE,7,0.03705468212376264,11,-36.36363636363637,2016,incumbent,2016,Battery energy storage (any chemistry) + Flow batteries
+GINLONG,GINLONG TECHNOLOGY,firm,CN,7,0.03705468212376264,0,,2020,entrant,2020,Battery energy storage (any chemistry) + Grid control & energy management
+TAIZHOU HONGCHUANG,TAIZHOU HONGCHUANG ELECTRIC POWER GROUP CO LTD TECHNOLOGY BRANCH,firm,CN,7,0.03705468212376264,1,600.0,2019,incumbent,2019,Battery energy storage (any chemistry) + Grid control & energy management
+MEDIUM,MEDIUM ENERGY SAVING WIND POWER GENERATION SHARE,firm,CN,7,0.03705468212376264,0,,2021,entrant,2020,Grid control & energy management + Compressed / liquid air
+EXPERT,EXPERT ENERGY TECHNOLOGY,firm,CN,7,0.03705468212376264,0,,2023,entrant,2023,Battery energy storage (any chemistry) + Flow batteries
+GUANGZHOU FELICITY,GUANGZHOU FELICITY SOLAR TECHNOLOGY,firm,CN,7,0.03705468212376264,0,,2022,entrant,2015,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
+PEARL,PEARL HAIGE ELECTRIC APPLIANCE,firm,CN,7,0.03705468212376264,0,,2021,entrant,2020,Battery energy storage (any chemistry) + Compressed / liquid air
+SHANXI GUORUN,SHANXI GUORUN ENERGY STORAGE TECHNOLOGY,firm,CN,7,0.03705468212376264,0,,2020,entrant,2020,Battery energy storage (any chemistry) + Flow batteries
+LIAONING KEJING,LIAONING KEJING NEW MATERIAL,firm,CN,7,0.03705468212376264,0,,2020,entrant,2020,Battery energy storage (any chemistry) + Flow batteries
+EXA,EXA ENERGY TECHNOLOGY,firm,CN,6,0.03176115610608226,0,,2021,entrant,2021,Thermal & Carnot batteries
+LIQUID,LIQUID FLOW ENERGY STORAGE TECHNOLOGY,firm,CN,6,0.03176115610608226,0,,2022,entrant,2022,Battery energy storage (any chemistry) + Flow batteries
+LINYUAN,LINYUAN ELECTRIC POWER,firm,CN,6,0.03176115610608226,0,,2023,entrant,2022,Battery energy storage (any chemistry) + Flow batteries
+POWER8,POWER8 TECH,firm,US,6,0.03176115610608226,0,,2021,entrant,2021,"Compressed / liquid air + Power conversion (PCS, inverters)"
+XIAMEN HAICHEN,XIAMEN HAICHEN ENERGY STORAGE TECHNOLOGY,firm,CN,6,0.03176115610608226,0,,2022,entrant,2020,"Grid control & energy management + Power conversion (PCS, inverters)"
+LINA,LINA ENERGY,firm,GB,6,0.03176115610608226,1,500.0,2017,incumbent,2017,Battery energy storage (any chemistry) + Sodium & other non-lithium batteries
+KEVINLAB,KEVINLAB,firm,KR,6,0.03176115610608226,0,,2022,entrant,2017,Grid control & energy management + Battery energy storage (any chemistry)
+HENAN XJ POWER ELECTRONICS,HENAN XJ POWER ELECTRONICS,firm,CN,6,0.03176115610608226,0,,2023,entrant,2022,"Grid control & energy management + Power conversion (PCS, inverters)"
+HUAKE,HUAKE CHAONENG ENERGY TECHNOLOGY,firm,CN,6,0.03176115610608226,0,,2022,entrant,2022,Compressed / liquid air
+QINGHAI GREEN ENERGY DATA,QINGHAI GREEN ENERGY DATA,firm,CN,6,0.03176115610608226,0,,2021,entrant,2020,Grid control & energy management + Battery energy storage (any chemistry)
+SICHUAN XINGMING,SICHUAN XINGMING ENERGY ENVIRONMENTAL PROTECTION TECHNOLOGY,firm,CN,6,0.03176115610608226,3,100.0,2018,incumbent,2018,Battery energy storage (any chemistry) + Flow batteries
+NANTONG GUOXUAN,NANTONG GUOXUAN NEW ENERGY TECHNOLOGY,firm,CN,6,0.03176115610608226,1,500.0,2019,incumbent,2019,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
+ENEROX,ENEROX,firm,AT,6,0.03176115610608226,2,200.0,2016,incumbent,2016,Flow batteries + Battery energy storage (any chemistry)
+ZHEJIANG CHAOJING,ZHEJIANG CHAOJING MOTOR TECHNOLOGY,firm,CN,6,0.03176115610608226,0,,2022,entrant,2022,Mechanical: flywheel & gravity + Compressed / liquid air
+HUNAN FANGU,HUNAN FANGU NEW ENERGY TECHNOLOGY,firm,CN,6,0.03176115610608226,3,100.0,2018,incumbent,2018,Battery energy storage (any chemistry) + Flow batteries
+ENERGO,ENERGO,firm,US,6,0.03176115610608226,1,500.0,2018,incumbent,2018,Mechanical: flywheel & gravity + Thermal & Carnot batteries
+GANSU JIANGNENG,GANSU JIANGNENG NEW ENERGY,firm,CN,6,0.03176115610608226,0,,2023,entrant,2022,Compressed / liquid air + Grid control & energy management
+HUBEI FANGYUAN,HUBEI FANGYUAN DONGLI ELECTRIC POWER SCIENTIFIC RESEARCH,firm,CN,6,0.03176115610608226,0,,2020,entrant,2019,Grid control & energy management + Battery energy storage (any chemistry)
+WANBANG,WANBANG DIGITAL ENERGY,firm,CN,6,0.03176115610608226,0,,2021,entrant,2019,"Grid control & energy management + Power conversion (PCS, inverters)"
+INVINITY,INVINITY ENERGY SYSTEMS,firm,CA,6,0.03176115610608226,3,100.0,2015,incumbent,2015,Battery energy storage (any chemistry) + Flow batteries
+SUZHOU YUNNENG,SUZHOU YUNNENG MOFANG ENERGY TECHNOLOGY,firm,CN,6,0.03176115610608226,0,,2022,entrant,2022,Grid control & energy management + Battery energy storage (any chemistry)
+SOUTHERY,SOUTHERY SCIENCE AND TECHNOLOGY,firm,CN,6,0.03176115610608226,0,,2021,entrant,2020,Grid control & energy management + EV charging & V2G
+ZHONGHONG,ZHONGHONG KECHUANG NEW ENERGY TECHNOLOGY,firm,CN,6,0.03176115610608226,0,,2023,entrant,2023,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
+PEAK,GUANGZHOU PEAK LOAD AND FREQUENCY TECHNOLOGY DEVELOPMENT,firm,CA,6,0.03176115610608226,1,500.0,2016,incumbent,2015,Battery energy storage (any chemistry) + Grid control & energy management
+KEMIWATT,KEMIWATT,firm,FR,5,0.026467630088401885,2,150.0,2016,incumbent,2016,Battery energy storage (any chemistry) + Flow batteries
+STIESDAL,STIESDAL STORAGE,firm,DK,5,0.026467630088401885,0,,2020,entrant,2020,"Thermal & Carnot batteries + Power conversion (PCS, inverters)"
+FRANKLINWH,FRANKLINWH ENERGY STORAGE,firm,CN,5,0.026467630088401885,0,,2020,entrant,2020,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
+SHANGHAI ENERGY TECHNOLOGY DEVELOPMENT,SHANGHAI ENERGY TECHNOLOGY DEVELOPMENT,firm,CN,5,0.026467630088401885,0,,2022,entrant,2021,Grid control & energy management + Battery energy storage (any chemistry)
+YUEYANG YAINNING,YUEYANG YAINNING NEW ENERGY SCIENCE AND TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2022,entrant,2022,Battery energy storage (any chemistry) + Grid control & energy management
+YUEYANG YAONING,YUEYANG YAONING NEW ENERGY TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2022,entrant,2022,Battery energy storage (any chemistry) + Grid control & energy management
+VOLTSTORAGE,VOLTSTORAGE,firm,DE,5,0.026467630088401885,1,400.0,2016,incumbent,2016,Battery energy storage (any chemistry) + Flow batteries
+SHANDONG YIMENG,SHANDONG YIMENG PUMPED STORAGE,firm,CN,5,0.026467630088401885,0,,2021,entrant,2015,Pumped hydro
+ZHEJIANG WANLIYANG,ZHEJIANG WANLIYANG ENERGY TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2022,entrant,2022,Grid control & energy management + Battery energy storage (any chemistry)
+HARBIN ELECTRIC SCIENCE AND TECHNOLOGY,HARBIN ELECTRIC SCIENCE AND TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2023,entrant,2023,Compressed / liquid air + Grid control & energy management
+LEVISTOR,LEVISTOR,firm,GB,5,0.026467630088401885,0,,2022,entrant,2022,Mechanical: flywheel & gravity
+FEILAI,FEILAI TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2021,entrant,2021,"Grid control & energy management + Power conversion (PCS, inverters)"
+SHANDONG WEIFANG WATER,SHANDONG WEIFANG WATER DRAWING ENERGY STORAGE,firm,CN,5,0.026467630088401885,0,,2020,entrant,2019,Pumped hydro + Grid control & energy management
+JIUZHOU,JIUZHOU GREEN ENERGY TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2023,entrant,2023,Compressed / liquid air + Mechanical: flywheel & gravity
+SHENZHEN FULANWASHI,SHENZHEN FULANWASHI TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2020,entrant,2020,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
+PSN:,,firm,CN,5,0.026467630088401885,0,,2021,entrant,2021,Grid control & energy management + Thermal & Carnot batteries
+HEBEI CONSTRUCTION,HEBEI CONSTRUCTION AND INVESTMENT NEW ENERGY,firm,CN,5,0.026467630088401885,0,,2021,entrant,2016,Grid control & energy management + Hydrogen / power-to-X
+JINGQING,JINGQING SHUDIAN TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2021,entrant,2021,"Power conversion (PCS, inverters) + Grid control & energy management"
+XIXIAN,XIXIAN XIAOJI ENERGY SAVING TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2021,entrant,2021,Compressed / liquid air + Grid control & energy management
+XIZI,XIZI CLEAN ENERGY EQUIPMENT MANUFACTURING,firm,CN,5,0.026467630088401885,0,,2022,entrant,2017,Grid control & energy management + Battery energy storage (any chemistry)
+XIAOSHAN,XIAOSHAN POWER PLANT ZHEJIANG ZHENENG ELECTRIC POWER,firm,CN,5,0.026467630088401885,0,,2020,entrant,2018,Grid control & energy management + Battery energy storage (any chemistry)
+CHUNENG,CHUNENG NEW ENERGY,firm,CN,5,0.026467630088401885,0,,2022,entrant,2022,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
+PHOS,PHOS GLOBAL ENERGY SOLUTIONS,firm,US,5,0.026467630088401885,0,,2022,entrant,2019,Mechanical: flywheel & gravity + Grid control & energy management
+JIANGSU ALLENERGY,JIANGSU ALLENERGY TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2020,entrant,2019,Battery energy storage (any chemistry) + Battery management & state estimation
+SHENZHEN WEILAN,SHENZHEN WEILAN NEW ENERGY TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2020,entrant,2020,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
+JINJIAOSHI,JINJIAOSHI SCIENCE AND TECHNOLOGY SHARE,firm,CN,5,0.026467630088401885,0,,2021,entrant,2021,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
+ZHONGNENG ANRAN,ZHONGNENG ANRAN ENGINEERING TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2022,entrant,2022,Compressed / liquid air
+HUNAN YIKE,HUNAN YIKE GRAVITY ENERGY STORAGE TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2022,entrant,2022,Mechanical: flywheel & gravity + Grid control & energy management
+INNER MONGOLIA HMHJ,INNER MONGOLIA HMHJ ALUMINUM ELECTRICITY,firm,CN,5,0.026467630088401885,0,,2022,entrant,2018,Battery energy storage (any chemistry) + Grid control & energy management
+SHENZHEN BOHAOYUAN,SHENZHEN BOHAOYUAN TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2022,entrant,2022,Battery energy storage (any chemistry) + Grid control & energy management
+LITRICITY,LITRICITY,firm,DE,5,0.026467630088401885,3,66.66666666666667,2017,incumbent,2017,Flow batteries + Battery energy storage (any chemistry)
+PINGYANG,PINGYANG COUNTY CHANGTAI ELECTRIC POWER INDUSTRY,firm,CN,5,0.026467630088401885,1,400.0,2019,incumbent,2018,"Grid control & energy management + Power conversion (PCS, inverters)"
+BEIJING TIANQI,BEIJING TIANQI HONGYUAN NEW ENERGY TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2021,entrant,2021,"Grid control & energy management + Power conversion (PCS, inverters)"
+RICHUTONG,RICHUTONG GROUP SUPERCONDUCTING TECHNOLOGY APPLICATION,firm,CN,5,0.026467630088401885,0,,2022,entrant,2021,Mechanical: flywheel & gravity + Battery energy storage (any chemistry)
+HANGZHOU QINGZHOU,HANGZHOU QINGZHOU TECHNOLOGY,firm,CN,5,0.026467630088401885,0,,2021,entrant,2021,Grid control & energy management + EV charging & V2G

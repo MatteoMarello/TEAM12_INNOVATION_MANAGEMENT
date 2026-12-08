@@ -1,0 +1,15 @@
+,short_name,country,families,score (acquirable set),rank,"P(top 5), weights","P(top 5), bootstrap","90% interval, bootstrap",rank in full set,specialisation (RTA ≥ 1.5),pos. volume,pos. influence,pos. success,pos. globalization
+TOYOTA MOTOR,Toyota Motor,JP,156,92.5,1,1.0,1.0,1–1,2,Lithium-ion batteries · EV charging & V2G,6,20,8,1
+HUAWEI,Huawei,CN,90,79.66751918158567,2,0.9786,1.0,2–3,5,"Power conversion (PCS, inverters) · Sodium & other non-lithium batteries",11,1,22,9
+SUNGROW,Sungrow,CN,130,77.82738095238095,3,0.8894,1.0,2–4,9,"Power conversion (PCS, inverters) · Safety & thermal management",8,4,19,13
+LG,LG,KR,35,74.05934343434343,4,0.6402,0.524,3–11,14,"Battery management & state estimation · Power conversion (PCS, inverters)",28,23,18,2
+CATL,CATL,CN,88,74.05303030303031,5,0.5722,0.804,3–7,12,Safety & thermal management · Battery management & state estimation,13,15,21,10
+HONDA,Honda Motor,JP,42,73.1072874493927,6,0.47,0.428,4–10,11,EV charging & V2G · Safety & thermal management,26,28,6,5
+HITACHI,Hitachi,JP,55,71.28270280444194,7,0.1034,0.064,5–12,18,"Pumped hydro · Power conversion (PCS, inverters)",18,24,15,8
+CHINA TIANYING,China Tianying,CN,35,69.66619981325864,8,0.1654,0.016,6–13,27,Mechanical: flywheel & gravity · Sodium & other non-lithium batteries,28,14,9,22
+ESS TECH,ESS Tech,US,37,69.4650937297996,9,0.1126,0.076,5–14,22,Flow batteries · Battery energy storage (any chemistry),27,22,30,3
+GREE ELECTRIC APPLIANCES,Gree Electric Appliances,CN,52,69.13835592325294,10,0.0022,0.054,5–12,21,"Power conversion (PCS, inverters)",20,16,17,12
+GS YUASA,GS Yuasa,JP,78,68.75,11,0.0652,0.036,6–11,19,Lithium-ion batteries · Sodium & other non-lithium batteries,16,29,29,4
+SIEMENS,Siemens,DE,80,65.23684210526316,12,0.0008,0.0,9–14,26,Hydrogen / power-to-X · Thermal & Carnot batteries,15,27,24,11
+PANASONIC,Panasonic,JP,50,64.67857142857143,13,0.0,0.0,10–14,24,Lithium-ion batteries · Battery energy storage (any chemistry),22,25,25,7
+SUMITOMO ELECTRIC,Sumitomo Electric,JP,53,64.47677322677323,14,0.0,0.0,9–14,25,Flow batteries · Battery energy storage (any chemistry),19,30,28,6

@@ -1,0 +1,19 @@
+{
+ "families": 57283,
+ "families_2020_23": 18891,
+ "growth_2016_19_to_2020_23_pct": 115.2,
+ "entities_2020_23": 6154,
+ "CR4_2020_23_v1": 8.59,
+ "CR4_2020_23": 23.04,
+ "HHI_2020_23_v1": 0.0035,
+ "HHI_2020_23": 0.0245,
+ "CR4_firms_only": 32.43,
+ "top_applicant": "STATE GRID CORPORATION OF CHINA",
+ "top_applicant_share_pct": 17.3,
+ "CN_share_of_families_pct": 80.4,
+ "entrants_family_share_2023_pct": 25.9,
+ "gold_F1_brand_key": 0.806,
+ "gold_F1_without_shared_brands": 0.927,
+ "blind_audit_precision_layer3_after_fix": 0.97,
+ "blind_audit_precision_layer2_after_fix": 0.95
+}

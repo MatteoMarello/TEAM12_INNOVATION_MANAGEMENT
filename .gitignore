@@ -7,3 +7,6 @@ model/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Steps 1-3: PATSTAT exports (texts, personal names) stay local
+analysis/data_private/

@@ -33,6 +33,16 @@ Una pipeline riproducibile che parte da **PATSTAT PROD** e arriva a un dataset d
 
 ---
 
+## Step 1–3: settore, panorama competitivo, valore attuale delle imprese
+
+Analisi sulle 57.283 famiglie dello Step 0, finestra **2020–2023** (confronto con 2016–2019), seguendo i tutorial TIP della prof. Ascione e il libro di testo (cap. 8). Codice e notebook eseguiti in [`analysis/`](analysis); scelte, test e risultati argomentati in [`docs/STEPS_1_3.md`](docs/STEPS_1_3.md) (inglese).
+
+| Step | Domanda | Risultato principale |
+|---|---|---|
+| **1 · Descrizione** ([notebook](analysis/step1/01_step1_sector_description.ipynb)) | Quanto è grande e quanto cresce il settore? Quali tecnologie, dove, quanto conta il brevetto? | CAGR 2010–23 **18,8%** (tutto PATSTAT 6,1%, Y02E 9,0%); +115% tra le due finestre, ma solo per le prime domande depositate in Cina (+199%; altrove +1%). Cresce soprattutto il controllo/gestione in rete (+194%) e lo storage non a batteria (aria compressa, gravità, pompaggio, termico); calano flow, sodio e supercondensatori. Richiedenti 80% cinesi. Fuori dalla Cina il 43–49% delle famiglie ha una PCT (4 volte la media): il brevetto conta; gli integratori proteggono il know-how col segreto |
+| **2 · Panorama competitivo** ([notebook](analysis/step2/02_step2_competitive_landscape.ipynb)) | Quanto è concentrato? Chi entra, chi guida? PEST | Risoluzione dei nomi testata sul gold standard del corso (F1 0,93) e con audit cieco di 160 coppie (precisione 0,96). HHI 0,0245, CR4 23%: **State Grid ha il 17%** delle famiglie; la concentrazione cresce dal 2010 (Mann-Kendall p < 0,001) ma **solo per i gruppi statali**. Leader acquisibili: Toyota/PPES, Sungrow, Huawei, CATL. PEST con due fattori nuovi (regole USA sui fornitori cinesi, controlli cinesi all'export) |
+| **3 · Valore attuale** ([notebook](analysis/step3/03_step3_present_value.ipynb)) | Quali imprese hanno il portafoglio più prezioso oggi? | Quattro dimensioni Clarivate normalizzate per coorte, autocitazioni escluse, RRF. Tra le acquisibili: **Toyota/PPES** prima in tutte le simulazioni, poi **Huawei** e **Sungrow**, poi LG, CATL, Honda. Classifica stabile (Spearman 0,82–0,99 con 12 varianti; intervalli Monte Carlo e bootstrap per ogni rango). Tesla, 10% del mercato BESS 2025, non ha famiglie nel set 2020–23 |
+
 ## Risultati sul campione cieco
 
 I 150 brevetti sono stati **estratti a caso da tutta la popolazione PROD** e annotati senza vedere le predizioni. È la stima più onesta di come si comporta ogni metodo sui dati reali.
@@ -101,7 +111,8 @@ flowchart LR
 ├── evaluation/          # valutazione in cieco + riapplicazione dei metodi Dani/Luca
 ├── results/             # metriche: campione cieco, round di AL, routing, stato finale
 ├── data/                # ID, etichette e probabilità (senza testi), policy, specifiche di estrazione
-└── docs/                # METODO.md (italiano) · REPORT_TECNICO.md (inglese)
+├── analysis/            # Step 1–3: common/ (nomi, gruppi, segmenti) · tip/ · step1/ · step2/ · step3/
+└── docs/                # METODO.md (italiano) · REPORT_TECNICO.md (inglese) · STEPS_1_3.md (inglese)
 ```
 
 ## Riprodurre

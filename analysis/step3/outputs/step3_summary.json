@@ -1,0 +1,26 @@
+{
+ "scored_firms": 30,
+ "acquirable": 14,
+ "weights": {
+  "globalization": 0.3,
+  "volume": 0.25,
+  "influence": 0.25,
+  "success": 0.2
+ },
+ "top5_full": [
+  "China Three Gorges Corp.",
+  "Toyota Motor",
+  "China Huaneng Group",
+  "China Energy Engineering",
+  "Huawei"
+ ],
+ "top5_acquirable": [
+  "Toyota Motor",
+  "Huawei",
+  "Sungrow",
+  "LG",
+  "CATL"
+ ],
+ "spearman_min": 0.82,
+ "momentum_spearman": -0.05
+}
