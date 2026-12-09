@@ -1,7 +1,7 @@
 # Steps 1–3 · analysis
 
 Code and aggregated results of Steps 1–3 of the Team 12 project (utility-scale electricity storage, client Enel).
-Method, choices and results: [`docs/STEPS_1_3.md`](../docs/STEPS_1_3.md).
+Method, choices and results: [`docs/STEPS_1_3.md`](../docs/STEPS_1_3.md). Each step folder has its own README with the main results.
 
 ```
 analysis/
