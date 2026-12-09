@@ -17,7 +17,7 @@ AALTO UNIVERSITY FOUNDATION SR,university,FI,PATSTAT person country,False,univer
 AARHUS UNIVERSITET,university,DK,PATSTAT person country,False,university,1,AARHUS UNIVERSITET
 AARTECH SOLONICS UK,individual,GB,PATSTAT person country,False,individual,1,AARTECH SOLONICS UK
 ABA,firm,CN,priority office of its families,False,firm,1,ABA HYDROPOWER DEVELOPMENT
-ABB,firm,CH,corporate group,False,firm,20,ABB
+ABB,firm,CH,corporate group,False,firm,19,ABB
 ACADEMY OF RAILWAY SCIENCES ENGINEERING CONSULTING,government / research body,CN,priority office of its families,False,government / research body,1,ACADEMY OF RAILWAY SCIENCES ENGINEERING CONSULTING
 ACC,firm,GB,PATSTAT person country,False,firm,2,ACC SOLAR
 ADAPTIVE,firm,DE,PATSTAT person country,False,firm,4,ADAPTIVE BALANCE POWER
@@ -848,7 +848,7 @@ CHINA GUANGDONG NUCLEAR,firm,CN,PATSTAT person country,False,firm,3,CHINA GUANGD
 CHINA HIGHWAY,firm,CN,priority office of its families,False,firm,1,CHINA HIGHWAY ENGINEERING CONSULTANTS
 CHINA HUA,firm,CN,PATSTAT person country,False,firm,1,CHINA HUA NENG GROUP HONG KONG
 CHINA HUADIAN,firm (state-owned),CN,corporate group,True,firm,91,CHINA HUADIAN
-CHINA HUANENG GROUP,firm (state-owned),CN,corporate group,True,firm,253,CHINA HUANENG GROUP
+CHINA HUANENG GROUP,firm (state-owned),CN,corporate group,True,firm,262,CHINA HUANENG GROUP
 CHINA HUANQIU,firm,CN,priority office of its families,False,firm,1,CHINA HUANQIU CONTRACTING AND ENGINEERING
 CHINA HYDROPOWER AND WATER RESOURCES PLANNING AND DESIGN GENERAL INSTITUTE,government / research body,CN,priority office of its families,False,government / research body,1,CHINA HYDROPOWER AND WATER RESOURCES PLANNING AND DESIGN GENERAL INSTITUTE
 CHINA INFORMATION TECHNOLOGY DESIGNING AND CONSULTING INSTITUTE,firm,CN,priority office of its families,False,firm,1,CHINA INFORMATION TECHNOLOGY DESIGNING AND CONSULTING INSTITUTE
@@ -2232,7 +2232,10 @@ HIMILE,firm,CN,priority office of its families,False,firm,3,HIMILE MECHANICAL SC
 HIPER,firm,GB,PATSTAT person country,False,firm,1,HIPER ENERGY
 HIROSHIMA UNIVERSITY,university,JP,priority office of its families,False,university,1,HIROSHIMA UNIVERSITY
 HISATA,firm,,unknown,False,firm,1,HISATA
-HITACHI,firm,JP,corporate group,False,firm,41,HITACHI
+HITACHI,firm,JP,corporate group,False,firm,24,HITACHI
+HITACHI CONSTRUCTION,firm,JP,PATSTAT person country,False,firm,3,HITACHI CONSTRUCTION MACHINERY
+HITACHI MITSUBISHI,firm,JP,PATSTAT person country,False,firm,1,HITACHI MITSUBISHI HYDRO
+HITACHI ZOSEN,firm,JP,priority office of its families,False,firm,1,HITACHI ZOSEN
 HITHIUM,firm,CN,PATSTAT person country,False,firm,1,HITHIUM TECH HK
 HITZINGER,firm,AT,PATSTAT person country,False,firm,2,HITZINGER AND
 HIWIN,firm,TW,PATSTAT person country,False,firm,1,HIWIN MIKROSYSTEM
@@ -2269,8 +2272,6 @@ HOSEO UNIVERSITY ACADEMIC COOPERATION FOUNDATION,university,KR,PATSTAT person co
 HOUSTON ADVANCED RESEARCH CENTER,government / research body,US,PATSTAT person country,False,government / research body,1,HOUSTON ADVANCED RESEARCH CENTER
 HPS,firm,DE,PATSTAT person country,False,firm,2,HPS HOME POWER SOLUTIONS
 HRL LABORATORIES,firm,US,PATSTAT person country,False,firm,1,HRL LABORATORIES
-HUA,firm,CN,priority office of its families,False,firm,8,HUA ENERGY NEW ENERGY
-HUA ENERGY GROUP TECHNOLOGY INNOVATION CENTER,government / research body,CN,priority office of its families,False,government / research body,1,HUA ENERGY GROUP TECHNOLOGY INNOVATION CENTER
 HUACE,firm,CN,priority office of its families,False,firm,1,HUACE NEW ENERGY TECHNOLOGY
 HUACHENG,firm,CN,priority office of its families,False,firm,1,HUACHENG ENTERPRISE DEVELOPMENT
 HUACHI,firm,CN,PATSTAT person country,False,firm,5,HUACHI DONGNENG TECHNOLOGY

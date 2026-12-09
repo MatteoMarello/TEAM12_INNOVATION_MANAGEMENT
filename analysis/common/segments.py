@@ -72,3 +72,26 @@ def cpc_main_groups(cpc):
     c["main_group"] = c.cpc.str.extract(r"^([A-HY]\d{2}[A-Z]\d+)/")[0]
     c["revised_symbol"] = c.cpc.str.match(REVISED)
     return c.dropna(subset=["main_group"])
+
+
+# ------------------------------------------------------------------------------------------- perimeter
+# Utility-scale perimeter (team rulebook ASTRA V4, Gate U): a family is in the perimeter when its title/abstract shows a
+# network, generation or stationary context, or when its technology is stationary by nature (plant architecture:
+# flow batteries, pumped hydro, compressed/liquid air) or it is grid control. Ordinary cells, packs and BMS without
+# such evidence, and vehicle-only devices, fall outside (rules R02, R10). Validated in validate_perimeter.py.
+GRID_RX = (r"\b(?:power |electric(?:ity|al)? |smart |distribution |transmission )?grid\b|grid-(?:connected|tied|side|forming|following)|"
+           r"power station|power plant|generating (?:station|plant|unit)|energy storage (?:power )?station|energy storage plant|stationary|"
+           r"utility(?!\s*model)|utilities|micro-?grid|substation|renewable|photovoltaic|\bpv\b|solar|wind (?:power|turbine|farm|energy|generat)|"
+           r"frequency (?:regulation|modulation|response|support|control)|primary frequency|peak (?:shaving|load|regulation|clipping)|peak-valley|valley|"
+           r"dispatch|\bbess\b|power system|electric(?:ity|al)? (?:power )?(?:network|system)|power network|distribution network|"
+           r"transmission (?:line|network|system)|ancillary service|demand response|virtual power plant|new energy|power generation|"
+           r"load (?:balancing|shifting|leveling|levelling)|black start|islanded|island mode|power supply network")
+STATIONARY_BY_NATURE = {"Flow batteries", "Pumped hydro", "Compressed / liquid air", "Grid control & energy management"}
+
+
+def in_perimeter(fam_text, seg):
+    """Set of family ids inside the utility-scale perimeter. fam_text: docdb_family_id + lower-case `text`;
+    seg: output of segments()."""
+    words = fam_text.text.str.contains(GRID_RX, regex=True)
+    nature = fam_text.docdb_family_id.isin(seg.loc[seg.segment.isin(STATIONARY_BY_NATURE), "docdb_family_id"])
+    return set(fam_text.loc[words | nature, "docdb_family_id"])

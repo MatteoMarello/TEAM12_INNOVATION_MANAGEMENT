@@ -5,7 +5,7 @@
 | Question | Answer |
 |---|---|
 | Who is the applicant? | Names merged into corporate groups: F1 0.93 on the course gold standard, precision 0.96 on a blind audit of 160 pairs |
-| How concentrated? | HHI 0.0245, CR4 23%; **State Grid holds 17%** of 2020–23 families. Without state-owned groups: CR4 8% |
+| How concentrated? | HHI 0.0246, CR4 23%; **State Grid holds 17%** of 2020–23 families. Without state-owned groups: CR4 8% |
 | Consolidating? | Yes since 2010 (Mann-Kendall p < 0.001), **but only among the state-owned groups** |
 | Leaders and entrants | Top 20 all Chinese (grid, generators, CAS, universities). Acquirable leaders: Toyota/PPES, Sungrow, Huawei, CATL. Young firms in gravity, compressed air, flywheels |
 | Non-Chinese partners? | In flow batteries (Sumitomo Electric, ESS Tech), lithium-ion (Toyota/PPES, GS Yuasa), thermal (Malta, Siemens) |

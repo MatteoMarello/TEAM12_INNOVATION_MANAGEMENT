@@ -10,6 +10,7 @@ analysis/
 │   ├── groups.py              50+ corporate groups of the sector, each with a public source
 │   ├── segments.py            15 technology segments (rules on title/abstract + stable CPC codes)
 │   ├── validate_segments.py   blind validation of the segments (needs the private samples)
+│   ├── validate_perimeter.py  validation of the utility-scale perimeter used in Step 3
 │   └── cpc_subclass_titles_2026_08.json
 ├── tip/           SQL extraction scripts run on EPO TIP (PATSTAT PROD)
 ├── step1/         01_step1_sector_description.ipynb (+ .py source) · outputs/

@@ -1,26 +1,53 @@
 {
- "scored_firms": 30,
- "acquirable": 14,
+ "window": [
+  2015,
+  2019
+ ],
+ "perimeter_families_in_window": 8259,
  "weights": {
   "globalization": 0.3,
   "volume": 0.25,
   "influence": 0.25,
   "success": 0.2
  },
- "top5_full": [
-  "China Three Gorges Corp.",
-  "Toyota Motor",
-  "China Huaneng Group",
-  "China Energy Engineering",
-  "Huawei"
- ],
- "top5_acquirable": [
-  "Toyota Motor",
-  "Huawei",
-  "Sungrow",
+ "firms": [
+  "Sumitomo Electric",
+  "Lotte Chemical",
   "LG",
-  "CATL"
+  "Panasonic",
+  "Siemens",
+  "Rongke Power",
+  "Sungrow",
+  "Toyota (with PPES)",
+  "Huawei",
+  "ESS Tech"
  ],
- "spearman_min": 0.82,
- "momentum_spearman": -0.05
+ "leaders": [
+  "Sumitomo Electric",
+  "Lotte Chemical",
+  "LG",
+  "Panasonic",
+  "Siemens",
+  "Rongke Power"
+ ],
+ "rising": [
+  "Sungrow",
+  "Toyota (with PPES)",
+  "Huawei",
+  "ESS Tech"
+ ],
+ "ranking": [
+  "ESS Tech",
+  "Sumitomo Electric",
+  "Sungrow",
+  "Panasonic",
+  "LG",
+  "Toyota (with PPES)",
+  "Siemens",
+  "Huawei",
+  "Rongke Power",
+  "Lotte Chemical"
+ ],
+ "spearman_min": 0.49,
+ "spearman_median": 0.79
 }

@@ -14,7 +14,7 @@ GROUPS = [
  ("CHINA SOUTHERN POWER GRID", r"SOUTHERN ?POWER GRID|GUANGDONG POWER GRID|GUANGXI POWER GRID|YUNNAN POWER GRID|GUIZHOU POWER GRID|HAINAN POWER GRID|"
   r"SHENZHEN POWER SUPPLY|GUANGZHOU POWER SUPPLY|ELECTRIC POWER RESEARCH INSTITUTE CO LTD CSG|\bCSG\b|SOUTHERN POWER GRID PEAK",
   "firm (state-owned)", "CN", "CSG operates the grids of Guangdong, Guangxi, Yunnan, Guizhou and Hainan: csg.cn"),
- ("CHINA HUANENG GROUP", r"HUANENG|XIAN THERMAL POWER RESEARCH INSTITUTE|XI AN THERMAL POWER RESEARCH|XI AN XIRE|^XIRE\b", "firm (state-owned)", "CN",
+ ("CHINA HUANENG GROUP", r"HUANENG|^HUA ?-?ENERGY\b|XIAN THERMAL POWER RESEARCH INSTITUTE|XI AN THERMAL POWER RESEARCH|XI AN XIRE|^XIRE\b", "firm (state-owned)", "CN",
   "Xi'an Thermal Power Research Institute is Huaneng's technical subsidiary: chng.com.cn"),
  ("CHINA THREE GORGES CORPORATION", r"^CHINA THREE GORGES(?! UNIVERSITY)|^THREE GORGES|YANGTZE POWER|CHINA YANGTZE|YANGTZE RIVER THREE GORGES|YANGTZE RIVER POWER|^SANXIA\b", "firm (state-owned)", "CN", "ctg.com.cn"),
  ("CHINA ENERGY INVESTMENT (CHN ENERGY)", r"CHN ENERGY|CHINA ENERGY INVESTMENT|GUODIAN|SHENHUA|NATIONAL INSTITUTE OF CLEAN AND LOW CARBON ENERGY|BEIJING LOW CARBON CLEAN ENERGY|^GUOHUA (ENERGY INVESTMENT|ELECTRIC POWER|WIND POWER|POWER)",
@@ -47,7 +47,8 @@ GROUPS = [
   "Toyota Motor and Toyota Central R&D Labs; PPES battery JV is 51% Toyota; Taixing Energy Solutions is the Chinese name of PPES (co-applicant on 100% of its families). Toyota Industries, Toyota Tsusho, Denso and Aisin are separately listed affiliates, kept apart"),
  ("TOYOTA INDUSTRIES", r"^TOYOTA (INDUSTRIES|JIDOSHOKKI|KIDOSHOKKI|MATERIAL HANDLING)", "firm", "JP", "Toyota Industries (Toyota Jidoshokki) is listed separately, about 24% held by Toyota Motor; Toyota Material Handling is its subsidiary"),
  ("GS YUASA", r"GS YUASA|GSユアサ|^YUASA", "firm", "JP", "gs-yuasa.com"),
- ("HITACHI", r"^HITACHI|HITACHI ENERGY", "firm", "JP", "Hitachi Energy = former ABB Power Grids, 100% Hitachi since 2022: filings from 2020 counted as Hitachi"),
+ ("HITACHI", r"^HITACHI$|^HITACHI (ENERGY|POWER SOLUTIONS|INDUSTRIAL|IND EQUIPMENT|HIGH ?-?TECH|RAIL|ENG|PLANT|SYSTEMS|SOLUTIONS|INFORMATION|HOME|APPLIANCES|GLOBAL LIFE|VANTARA)|^HITACHI ?-?GE\b|ABB POWER GRIDS", "firm", "JP",
+  "Hitachi Ltd and units it owns today: Hitachi Energy (ex ABB Power Grids, 100% since 2022), Industrial Equipment, Power Solutions, High-Tech, Rail. Kept apart, as no longer controlled: Hitachi Construction Machinery (all shares sold by Aug 2026), Hitachi Metals and Cable (Bain consortium, Proterial), Astemo (19% after the Dec 2025 transfer to Honda), Hitachi Chemical (Resonac), Maxell, Kokusai"),
  ("ABB", r"^ABB\b|ASEA BROWN BOVERI", "firm", "CH", "abb.com"),
  ("SIEMENS", r"^SIEMENS", "firm", "DE", "Siemens Energy (spun off 2020) and Siemens Gamesa kept together under the Siemens brand: separate in sensitivity"),
  ("GENERAL ELECTRIC", r"^GE$|^GE (GENERAL|ENERGY|POWER|GRID|RENEWABLE|VERNOVA|HITACHI|INFRASTRUCTURE|GLOBAL|WIND|HYDRO|DIGITAL)\b|GENERAL ELECTRIC|^ALSTOM|CONVERTEAM|AREVA T AND D", "firm", "US", "Alstom power and grid (2015), Converteam (2011) acquired by GE"),

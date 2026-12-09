@@ -5,10 +5,10 @@ HUAWEI,HUAWEI,firm,CN,corporate group,False,9,90,0.47641734159123394,7,1185.7142
 CATL,CATL,firm,CN,corporate group,False,12,88,0.4658302895558732,6,1366.6666666666665,2014,2012,incumbent,True,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
 SIEMENS,SIEMENS,firm,DE,corporate group,False,31,80,0.42348208141443017,77,3.8961038961038863,1911,1900,incumbent,True,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
 GS YUASA,GS YUASA,firm,JP,corporate group,False,6,78,0.4128950293790694,55,41.81818181818182,1991,1974,incumbent,True,Battery energy storage (any chemistry) + Lithium-ion batteries
-HITACHI,HITACHI,firm,JP,corporate group,False,41,55,0.29114393097242075,54,1.85185185185186,1987,1928,incumbent,True,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
 SUMITOMO ELECTRIC,SUMITOMO ELECTRIC,firm,JP,corporate group,False,7,53,0.28055687893706,102,-48.0392156862745,1983,1937,incumbent,True,Battery energy storage (any chemistry) + Flow batteries
 GREE ELECTRIC APPLIANCES,GREE ELECTRIC APPLIANCES,firm,CN,corporate group,False,7,52,0.2752633529193796,13,300.0,2013,1997,incumbent,True,Battery energy storage (any chemistry) + Grid control & energy management
 PANASONIC,PANASONIC,firm,JP,corporate group,False,13,50,0.26467630088401883,84,-40.476190476190474,1990,1916,incumbent,True,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
+HITACHI,HITACHI,firm,JP,corporate group,False,24,49,0.2593827748663385,38,28.947368421052634,1987,1928,incumbent,True,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
 HONDA,HONDA MOTOR,firm,JP,PATSTAT person country,False,2,42,0.22232809274257584,21,100.0,1996,1950,incumbent,True,Battery energy storage (any chemistry) + EV charging & V2G
 ESS TECH,ESS TECH,firm,US,corporate group,False,7,37,0.19586046265417395,18,105.55555555555554,2012,1993,incumbent,True,Flow batteries + Battery energy storage (any chemistry)
 LG,LG,firm,KR,corporate group,False,14,35,0.1852734106188132,67,-47.76119402985075,1996,1974,incumbent,True,Battery energy storage (any chemistry) + Grid control & energy management
@@ -19,13 +19,13 @@ STANDARD,STANDARD ENERGY,firm,KR,PATSTAT person country,False,5,31,0.16409930654
 DALIAN RONGKE POWER,DALIAN RONGKE POWER,firm,CN,corporate group,False,7,31,0.16409930654809168,46,-32.608695652173914,2008,2008,incumbent,True,Battery energy storage (any chemistry) + Flow batteries
 KEHUA DIGITAL ENERGY,KEHUA DIGITAL ENERGY,firm,CN,corporate group,False,9,29,0.15351225451273093,10,190.0,2017,2003,incumbent,True,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
 8ME,8ME NOVA,firm,US,PATSTAT person country,False,3,27,0.14292520247737017,1,2600.0,2019,2019,incumbent,True,Grid control & energy management + Battery energy storage (any chemistry)
-GENERAL ELECTRIC,GENERAL ELECTRIC,firm,US,corporate group,False,45,27,0.14292520247737017,38,-28.947368421052634,1907,1900,incumbent,True,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
 TOSHIBA,TOSHIBA,firm,JP,PATSTAT person country,False,20,27,0.14292520247737017,36,-25.0,1981,1936,incumbent,True,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
+GENERAL ELECTRIC,GENERAL ELECTRIC,firm,US,corporate group,False,45,27,0.14292520247737017,38,-28.947368421052634,1907,1900,incumbent,True,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"
 SUNSHINE,SUNSHINE NEW ENERGY DEVELOPMENT,firm,CN,priority office of its families,False,2,26,0.1376316764596898,0,,2021,2021,entrant,True,Grid control & energy management + Battery energy storage (any chemistry)
 SCHAEFFLER,SCHAEFFLER TECHNOLOGIES AND,firm,DE,PATSTAT person country,False,1,23,0.12175109840664868,7,228.57142857142856,2009,1952,incumbent,True,Flow batteries + Battery energy storage (any chemistry)
 HANGZHOU DEHAI,HANGZHOU DEHAI AIKE ENERGY TECHNOLOGY,firm,CN,priority office of its families,False,2,23,0.12175109840664868,2,1050.0,2018,2018,incumbent,True,Battery energy storage (any chemistry) + Flow batteries
 DENSO,DENSO,firm,JP,PATSTAT person country,False,1,21,0.11116404637128792,8,162.5,2002,1958,incumbent,True,"Battery energy storage (any chemistry) + Power conversion (PCS, inverters)"
 BAIRANG,BAIRANG NEW ENERGY TECHNOLOGY,firm,CN,priority office of its families,False,1,21,0.11116404637128792,0,,2022,2022,entrant,True,Compressed / liquid air + Thermal & Carnot batteries
 CANDELA,CANDELA NEW ENERGY TECHNOLOGY,firm,CN,PATSTAT person country,False,5,21,0.11116404637128792,6,250.0,2018,2017,incumbent,True,Mechanical: flywheel & gravity + Grid control & energy management
+TOYOTA INDUSTRIES,TOYOTA INDUSTRIES,firm,JP,corporate group,False,5,20,0.10587052035360754,21,-4.761904761904767,2010,1929,incumbent,True,Battery energy storage (any chemistry) + Lithium-ion batteries
 LIVA,LIVA POWER MANAGEMENT SYSTEMS,firm,DE,PATSTAT person country,False,3,20,0.10587052035360754,0,,2020,2020,entrant,True,Flow batteries + Battery energy storage (any chemistry)
-GUANGZHOU ZHIGUANG,GUANGZHOU ZHIGUANG ENERGY STORAGE TECHNOLOGY,firm,CN,priority office of its families,False,4,20,0.10587052035360754,9,122.22222222222223,2016,2002,incumbent,True,"Power conversion (PCS, inverters) + Battery energy storage (any chemistry)"

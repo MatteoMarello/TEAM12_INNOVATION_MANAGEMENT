@@ -8,7 +8,7 @@ This document explains *what* Steps 1–3 do, *why* each choice was made, and *h
 |---|---|---|
 | 1 · General description | [`analysis/step1/01_step1_sector_description.ipynb`](../analysis/step1/01_step1_sector_description.ipynb) | Luca's Step 1, revised |
 | 2 · Competitive landscape | [`analysis/step2/02_step2_competitive_landscape.ipynb`](../analysis/step2/02_step2_competitive_landscape.ipynb) | Amir's Step 2, revised |
-| 3 · Present value of firms | [`analysis/step3/03_step3_present_value.ipynb`](../analysis/step3/03_step3_present_value.ipynb) | new, tutorial 40 |
+| 3 · Present value of firms | [`analysis/step3/03_step3_present_value.ipynb`](../analysis/step3/03_step3_present_value.ipynb) | new, tutorial 40 (revised 9 Dec 2026) |
 
 ---
 
@@ -21,7 +21,7 @@ Step 0 (57,283 CORE + ENABLING families, PATSTAT PROD)
         └─ analysis/common/  entity resolution · corporate groups · technology segments
              ├─ step1  size, growth, technologies, geography, appropriability
              ├─ step2  entities, concentration, entrants, countries, segments, PEST  → entity links
-             └─ step3  four Clarivate dimensions, score, uncertainty, profiles, market check
+             └─ step3  four Clarivate dimensions on 2015–19, utility-scale perimeter, 10 firms, uncertainty, profiles, market check
 ```
 
 Raw PATSTAT exports (with titles, abstracts and personal names) stay in `analysis/data_private/` and are **not** in this public repository (TIP terms; GDPR). The repository holds code, aggregated outputs, family IDs with labels, and organisation names.
@@ -88,7 +88,7 @@ Two further audits: the **HAN check** (OECD harmonised names; 0.8% of HAN family
 
 ### Results for the deck
 
-- **Concentration:** HHI 0.0245, CR4 23% in 2020–23 (v1 names: 0.0035 and 8.6%). Unconcentrated by antitrust standards, but **State Grid holds 17% of the families**. Without state-owned groups: CR4 8%, HHI 0.003. In CORE families: CR4 15%, led by the Chinese Academy of Sciences.
+- **Concentration:** HHI 0.0246, CR4 23% in 2020–23 (v1 names: 0.0035 and 8.6%). Unconcentrated by antitrust standards, but **State Grid holds 17% of the families**. Without state-owned groups: CR4 8%, HHI 0.003. In CORE families: CR4 15%, led by the Chinese Academy of Sciences.
 - **Consolidation** since 2010 (Mann-Kendall tau 0.72 for HHI, p < 0.001), **only among the state-owned groups**: without them there is no HHI trend (p = 0.49). The private field stays open.
 - **Leaders:** top 20 all Chinese (grid companies, generators, CAS, universities). Acquirable leaders by volume: Toyota (with PPES), Sungrow, Huawei, CATL (×4 to ×14 on 2016–19), Siemens, GS Yuasa, Hitachi; Sumitomo Electric, Panasonic, LG and Rongke are falling.
 - **Emerging players:** young Chinese specialists in gravity (China Tianying, Candela), compressed air (Bairang, XECA), flywheels (Huachi); outside China 8me nova (US) and Liva Power Management Systems (DE).
@@ -98,27 +98,31 @@ Two further audits: the **HAN check** (OECD harmonised names; 0.8% of HAN family
 
 ## 4 · Step 3: present value of firms
 
+**Revised on 9 Dec 2026.** The first version scored 30 companies on 2020–2023 families. A teammate noticed that the top acquirable firms were mostly battery-cell makers, and re-reading the course material showed a larger problem: the course scores the *present* on mature patents and leaves the newest filings to Step 4. Both were fixed; the first version is archived in `analysis/step3/archive_v1_2020_23/`.
+
 ### Choices
 
 | Choice | Why | Check |
 |---|---|---|
 | Four Clarivate dimensions (volume, influence, success, globalization) | kick-off slide; tutorial 40 | — |
-| **Cohort normalisation**: citations ÷ mean of the same priority year × main CPC subclass; grants vs the same office × filing year | 2020–23 families are young (48% of 2023 families cited at least once, 27% of applications decided): raw counts would penalise recent families (textbook ch. 8) | 2-year fixed window as a variant (Spearman 0.97) |
-| **Self-citations removed** at group level | citing one's own patents shows continuity, not influence (Hall, Jaffe & Trajtenberg 2005); 16% of citations are self-citations, 45% for Toyota | with self-citations as a variant (Spearman 0.99) |
-| Success on all national applications, not EP only | 80% of the window is Chinese: an EP-only rate would leave most firms empty | EP grant rate shown where ≥ 10 EP applications |
-| Weights 0.30 globalization, 0.25 volume, 0.25 influence, 0.20 success | tutorial 40 §8.4: each sector needs its own; Enel needs technology deployable in Europe and the Americas; citations and grants of young families are noisy | 7 alternative schemes; Monte Carlo below |
-| **Reciprocal Rank Fusion** as the main combination | volume is extremely skewed (State Grid 17%): with the ratio to the mean it decides alone | ratio to the mean as a check (Spearman 0.92) |
-| **Uncertainty of every rank** | ranks look precise but are not | 5,000 Dirichlet weight draws (around ours, and flat) + 500 bootstrap samples of each firm's families → median rank, 90% interval, P(top 5) |
-| Acquirable firms re-ranked **within their own set** | RRF depends on the set of firms | same simulations restricted to the set |
-| Technology profile (RTA by segment) | tells Enel *what* each firm would bring | — |
-| **Market cross-check** (2025 BESS shipment shares, Benchmark Mineral Intelligence; Wood Mackenzie ranking) | patent value ≠ market position | — |
+| **Window 2015–2019** | kick-off slide: citations *within 5 years*, grants *on filings old enough to have been decided*; tutorial 40 scores 2010–2018 and *stops the window before the drop*; tutorial 50 scores the newest filings (2020–2022) for the future. In our data the grant share is 56–63% up to 2019 and then falls (25% for 2023); complete 5-year citation windows cover 99% of families to 2018, 79% in 2019, none after 2020. With 2020–23 the two axes of the quadrant would measure the same patents | windows 2014–18 and 2012–19 as variants |
+| **Utility-scale perimeter** | the Step-0 classifier (precision 0.57) keeps some cells, packs and vehicle devices without grid use, which the team rulebook excludes (R02, R10); they inflated a few firms (GS Yuasa: 14% of its families in perimeter; Toyota 40%). Rule: grid, generation or stationary context in title/abstract, or a stationary-by-nature technology (flow, pumped hydro, compressed air, grid control) | Step-0 blind sample: precision 0.76 → 0.85 on its simple-random part, 95% of true positives kept, removed families truly irrelevant 3 times out of 4; team ground truth: 82% agreement with Gate U. All families as a variant (Spearman 0.88) |
+| **10 acquirable firms**: 6 largest portfolios of 2015–19 + 4 largest new portfolios of 2020–22 among the others (≥ 5 families in 2015–19) | the Step 6 lecture asks for 8–10 scored firms; the quadrant needs both today's leaders and the rising firms, and the same firms on both axes (tutorial 50). State-owned groups are Enel's peers, shown as benchmarks | 20-firm set as a variant (Spearman 0.73 among the ten) |
+| Influence: citations **within 5 years** ÷ mean of the same priority year × main CPC subclass; self-citations kept | the slides' basic indicator; the tutorial keeps self-citations, as the OECD does | ranking with 3- and 7-year windows: Spearman 0.94 and 0.76; without self-citations 0.99 |
+| Success across offices: grants vs applications of the same office and filing year | the ten firms file at different offices with different grant rates; an EP-only rate is empty for most Chinese firms | raw share granted (0.96); EP grant rate shown |
+| Weights 0.30 globalization, 0.25 volume, 0.25 influence, 0.20 success | tutorial 40 §8.4: each sector needs its own; Enel needs technology deployable in Europe and the Americas; two thirds of citing families are Chinese, so influence is not overweighted | 3 alternative schemes, each dimension dropped in turn |
+| **Reciprocal Rank Fusion** as the main combination | robust to skewed indicators | ratio to the mean as a check (0.71) |
+| **Uncertainty of every rank** | ranks look precise but are not | 5,000 Dirichlet weight draws (around ours, and flat) + 500 bootstrap samples of each firm's families → median rank, 90% interval, P(top 3) |
+| Technology profile (RTA by segment); market cross-check (2025 BESS shipment shares) | what each firm would bring; patent value ≠ market position | — |
 
 ### Results for the deck
 
-- **Full set (30 companies):** China Three Gorges (rank 1–3 in 90% of weight draws), Toyota, Huaneng, CEEC, Huawei, PowerChina, State Grid, CSG, Sungrow, China Electrical Equipment Group. All alternative schemes correlate 0.82–0.99 with this order.
-- **Acquirable firms:** **Toyota/PPES** first in every simulation (lithium-ion cells, RTA 7.6; most global portfolio: 3.3 offices per family, 32% quadrilateral); **Huawei** and **Sungrow** next (power conversion and BMS; Chinese, so exposed to US and Chinese restrictions); **LG, CATL, Honda** compete for places 4–6; then Hitachi, China Tianying (gravity), ESS Tech (flow), Gree, GS Yuasa; Siemens, Panasonic and Sumitomo Electric last.
-- **Momentum:** the 2016–19 and 2020–23 rankings are unrelated (Spearman −0.05): Chinese state-owned groups and Toyota rose; Sumitomo Electric, ESS Tech, Panasonic and Hitachi fell.
-- **Market vs patents:** of the ten largest BESS integrators of 2025, only Sungrow, Huawei and CATL are top patent holders; **Tesla (10% of the market) has no family in the 2020–23 set**, and BYD, HyperStrong, Envision and Fluence have 11–17 each. The present score identifies technology owners; market leaders that patent little must be judged on market evidence (Step 6).
+- **Ranking (present score, 100 = first on every indicator):** ESS Tech 85, Sumitomo Electric 82, Sungrow 76, Panasonic 74, LG 72, Toyota (with PPES) 71, Siemens 71, Huawei 70, Rongke Power 68, Lotte Chemical 66.
+- **Stable at the top and bottom only:** ESS Tech and Sumitomo Electric are first or second in 98–100% of the simulations; Lotte Chemical stays last; places 4–9 overlap and form a group. Median Spearman over 17 alternative choices 0.79; lowest with the window 2014–18 (0.49), because the rising firms had very few families before 2019.
+- **Two strategies of protection:** ESS Tech and Sumitomo Electric file worldwide (3.7–4.3 offices per family, half quadrilateral); Rongke and Sungrow file almost only in China, like State Grid.
+- **Technologies:** half of the ten were flow-battery specialists in 2015–19 (Sumitomo Electric, Lotte Chemical, Rongke Power, ESS Tech, and LG and Panasonic in their in-perimeter work); Sungrow and Huawei work at the system level (power conversion, battery management); Siemens on thermal storage.
+- **Hand-off to Step 4:** the rising firms gained share in 2020–22 (Huawei ×6, Sungrow ×2.3, Toyota ×1.7, ESS Tech ×1.4) while every present leader lost it (Lotte Chemical almost stopped): Leaders/Challengers among the flow-battery incumbents, Visionaries among the system players, to be confirmed by the future score.
+- **Market vs patents:** of the ten largest BESS integrators of 2025 only Sungrow and Huawei are among our ten; Tesla has 6 in-perimeter families in 2015–19 and none in 2020–22. The present score identifies technology owners; market leaders that patent little must be judged on market evidence (Step 6).
 
 ---
 
@@ -130,11 +134,14 @@ Two further audits: the **HAN check** (OECD harmonised names; 0.8% of HAN family
 - Concentration is inventive concentration (share of families), not market share.
 - Blind validations were judged by an independent AI reviewer that did not write the rules (no human annotation for Steps 1–3); recall of the segments was measured on the sample used to tune them, so it is slightly optimistic.
 
+- Step 3's utility-scale perimeter is a text rule: safe (the families it removes are mostly real classifier errors) but partial (it leaves most hard false positives).
+- Huawei and Sungrow have small 2015–19 portfolios: their present score is uncertain; their weight in the story comes from Step 4.
+
 ## 6 · Reproduce
 
 1. On EPO TIP run `analysis/tip/01_tip_extract_s23.py`, `01b_tip_extract_s23_xi.py`, `tip_extract_s23_citing.py`, `tip_extract_s1.py`; download the exports into `analysis/data_private/` (with `step0_primary_min.csv.gz` from Step 0).
 2. Run the notebooks in order: step1 → step2 → step3 (each about one minute; pure pandas).
-3. `python analysis/common/validate_segments.py` re-scores the segment rules on the blind samples (private, they contain abstracts).
+3. `python analysis/common/validate_segments.py` and `validate_perimeter.py` re-score the segment rules and the Step 3 perimeter on the blind samples (private, they contain abstracts).
 
 ## References
 

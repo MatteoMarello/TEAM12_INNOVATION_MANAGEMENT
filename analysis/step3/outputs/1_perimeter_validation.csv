@@ -1,0 +1,4 @@
+test,families,precision before,precision after,true positives kept,false positives removed,removed families that are truly irrelevant,agreement with Gate U,Gate-U families kept,Gate-U failures removed
+"Step-0 blind sample, simple-random part",55,0.764,0.851,0.952,0.462,0.75,,,
+"Step-0 blind sample, all families kept by the classifier",190,0.405,0.445,0.896,0.239,0.771,,,
+Team ground truth ASTRA V4 (storage gate passed),216,,,,,,0.815,0.958,0.327

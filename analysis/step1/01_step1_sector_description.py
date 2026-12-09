@@ -117,6 +117,7 @@ vol.loc[2010:2025].round(1).T
 # %%
 cmp_ = pd.DataFrame({"sector": n, "all PATSTAT": bench_all.families, "Y02E": bench_y02e.families}).loc[2000:LAST]
 idx = cmp_ / cmp_.loc[2010] * 100
+cmp_.to_csv(OUT / "2_2_families_per_year.csv")
 def cagr(s, a, b): return 100 * ((s[b] / s[a]) ** (1 / (b - a)) - 1)
 growth = pd.DataFrame({"families 2010": cmp_.loc[2010], "families 2023": cmp_.loc[2023],
                        "CAGR 2010-2023 %": [cagr(cmp_[c], 2010, 2023) for c in cmp_],
