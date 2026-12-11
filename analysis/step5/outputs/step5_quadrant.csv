@@ -1,11 +1,11 @@
 ,name,present,future,families 2015-22,large group,country,category,possible move (Step 6 lecture),P(own category),"P(own category), any present weights",P(top half today),P(top half tomorrow),same category in the 12 variants
-ESS TECH,ESS Tech,85.19,93.03,49,False,US,Challenger,"partner: market access, licensor",0.76,0.69,1.0,0.23,12
-SUMITOMO ELECTRIC,Sumitomo Electric,81.91,45.52,144,True,JP,Challenger,"partner: market access, licensor",1.0,0.85,1.0,0.0,12
-SUNGROW,Sungrow,76.46,119.95,88,True,CN,Leader,"partner: alliance, licence, supply",0.81,0.7,0.88,0.94,6
-PANASONIC,Panasonic,74.49,74.83,72,True,JP,Challenger,"partner: market access, licensor",0.77,0.55,0.93,0.16,9
-LG,LG,71.96,137.74,86,True,KR,Leader,"partner: alliance, licence, supply",0.49,0.53,0.53,0.91,12
-TOYOTA MOTOR,Toyota (with PPES),70.67,172.68,62,True,JP,Visionary,partner (too large to buy),0.89,0.76,0.11,1.0,12
-SIEMENS,Siemens,70.57,110.99,98,True,DE,Visionary,partner (too large to buy),0.57,0.59,0.25,0.76,6
-HUAWEI,Huawei,70.2,147.55,42,True,CN,Visionary,partner (too large to buy),0.77,0.65,0.22,1.0,12
-DALIAN RONGKE POWER,Rongke Power,68.2,51.04,79,False,CN,Niche player,"specialist supplier, co-development",0.94,0.71,0.06,0.0,9
-LOTTE,Lotte Chemical,66.0,46.68,80,True,KR,Niche player,"specialist supplier, co-development",0.98,0.84,0.02,0.0,12
+ESS TECH,ESS Tech,85.19,14.74,49,False,US,Challenger,"partner: market access, licensor",0.63,0.57,1.0,0.37,12
+SUMITOMO ELECTRIC,Sumitomo Electric,81.91,11.47,144,True,JP,Challenger,"partner: market access, licensor",1.0,0.85,1.0,0.0,12
+SUNGROW,Sungrow,76.46,15.1,88,True,CN,Leader,"partner: alliance, licence, supply",0.5,0.42,0.88,0.56,6
+PANASONIC,Panasonic,74.49,12.51,72,True,JP,Challenger,"partner: market access, licensor",0.9,0.63,0.93,0.02,9
+LG,LG,71.96,22.04,86,True,KR,Leader,"partner: alliance, licence, supply",0.53,0.58,0.53,1.0,12
+TOYOTA MOTOR,Toyota (with PPES),70.67,28.38,62,True,JP,Visionary,partner (too large to buy),0.89,0.76,0.11,1.0,12
+SIEMENS,Siemens,70.57,16.35,98,True,DE,Visionary,partner (too large to buy),0.68,0.69,0.25,0.92,6
+HUAWEI,Huawei,70.2,18.37,42,True,CN,Visionary,partner (too large to buy),0.77,0.65,0.22,1.0,12
+DALIAN RONGKE POWER,Rongke Power,68.2,12.53,79,False,CN,Niche player,"specialist supplier, co-development",0.94,0.71,0.06,0.0,9
+LOTTE,Lotte Chemical,66.0,13.21,80,True,KR,Niche player,"specialist supplier, co-development",0.86,0.73,0.02,0.13,12

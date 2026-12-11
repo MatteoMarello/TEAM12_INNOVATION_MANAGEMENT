@@ -12,21 +12,20 @@
 |---|---|
 | Test 2016–19 (trained on 2008–15): best model, logistic regression | AP **0.248** vs 0.199 best single ingredient, 0.170 chance; gain 90% CI [0.034, 0.063] |
 | Last check on the newest families 2020–22 (outcome known in 2025) | AP 0.235–0.255 vs 0.16 chance; firm level: predicted vs actual ρ **0.78** |
-| Back-test: time frozen at 2014, 2015, 2016, 2017, 2018 (48–68 firms each) | rule-based recipe ρ 0.27 with later quality and 0.29 with 5-year citations (chance 95th pct 0.13 / 0.10); patent count −0.20 |
-| Chosen future score (rule fixed in advance) | **rule-based recipe for Enel**: growth .20, hot subfields .20, new recombination .15, text novelty .15, originality .10, science .10, reach .10 |
+| Back-test: time frozen at 2014–2018 (35–58 firms each), only data public at each freeze (`8_backtest_observability.csv`) | model mean ρ 0.22 with later quality and 0.43 with 5-year citations (chance 95th pct 0.15 / 0.10); patent count −0.05 / 0.15; firm's past highly cited share 0.19 / 0.63 |
+| Chosen future score (rule fixed in advance) | **model mean**: average probability that a newest family (2020–22) becomes highly cited. The rule-based recipe (previously chosen, before the back-test was tightened) is a variant |
 
-| Rank | Firm | Future score (100 = average firm) | 90% interval |
+| Rank | Firm | Future score (%) | 90% interval |
 |---|---|---|---|
-| 1 | Toyota (with PPES) | 173 | 144–210 |
-| 2 | Huawei | 148 | 132–166 |
-| 3 | LG | 138 | 96–178 |
-| 4 | Sungrow | 120 | 101–144 |
-| 5 | Siemens | 111 | 86–139 |
-| 6 | ESS Tech | 93 | 75–115 |
-| 7 | Panasonic | 75 | 43–120 |
-| 8–10 | Rongke Power, Lotte Chemical, Sumitomo Electric | 51, 47, 46 | |
+| 1 | Toyota (with PPES) | 28.4 | 25–31 |
+| 2 | LG | 22.0 | 19–25 |
+| 3 | Huawei | 18.4 | 17–20 |
+| 4 | Siemens | 16.3 | 15–18 |
+| 5 | Sungrow | 15.1 | 14–16 |
+| 6 | ESS Tech | 14.7 | 13–17 |
+| 7–10 | Lotte Chemical, Rongke Power, Panasonic, Sumitomo Electric | 13.2, 12.5, 12.5, 11.5 | |
 
-Toyota is first under every variant (four models, two other targets, latest filings 2023–24: ρ 0.78–0.96 with the chosen score). Present and future are **not correlated** (ρ −0.03).
+Toyota is first in every bootstrap draw and under every variant (four models, two other targets, latest filings, rule-based recipe: ρ 0.73–0.96 with the chosen score; SVM 0.28). Present and future: ρ −0.19.
 
 ![Back-test](outputs/8_backtest_rolling.png)
 ![Future score](outputs/9_future_score.png)

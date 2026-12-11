@@ -1,0 +1,11 @@
+entity,name,rule-based score,points from growth,points from hot subfields,points from new recombination,points from text novelty,points from originality,points from science,points from reach,without growth,without hot subfields,without new recombination,without text novelty,without originality,without science,without reach,rank without growth,rank without hot subfields,rank without new recombination,rank without text novelty,rank without originality,rank without science,rank without reach
+TOYOTA MOTOR,Toyota (with PPES),172.7,32.6,69.5,18.3,15.7,12.3,10.3,14.0,175.1,129.0,181.6,184.7,178.2,180.4,176.3,1,2,1,1,1,1,1
+HUAWEI,Huawei,147.5,76.7,12.1,10.4,15.8,10.0,13.8,8.6,88.5,169.3,161.3,155.0,152.8,148.6,154.4,7,1,2,2,2,3,2
+LG,LG,137.7,3.8,52.8,45.3,15.7,10.3,0.0,9.9,167.5,106.1,108.8,143.5,141.6,153.0,142.1,2,6,4,3,3,2,3
+SUNGROW,Sungrow,120.0,40.0,27.6,8.9,16.0,10.6,17.0,0.0,100.0,115.4,130.7,122.3,121.6,114.4,133.3,4,4,3,4,4,4,4
+SIEMENS,Siemens,111.0,10.6,21.9,23.5,15.4,12.0,12.5,15.1,125.5,111.4,103.0,112.5,109.9,109.5,106.5,3,5,5,5,5,5,5
+ESS TECH,ESS Tech,93.0,20.4,0.0,24.8,14.3,9.3,10.2,14.1,90.8,116.3,80.2,92.7,93.0,92.1,87.8,5,3,6,6,6,6,6
+PANASONIC,Panasonic,74.8,3.4,16.0,13.7,14.8,11.2,0.0,15.6,89.3,73.5,71.9,70.6,70.7,83.1,65.9,6,7,7,7,7,7,7
+DALIAN RONGKE POWER,Rongke Power,51.0,6.2,0.0,0.0,14.5,9.8,20.5,0.0,56.1,63.8,60.0,43.0,45.8,33.9,56.7,9,8,8,8,8,10,8
+LOTTE,Lotte Chemical,46.7,1.2,0.0,0.0,13.5,6.2,15.7,10.1,56.9,58.3,54.9,39.1,44.9,34.4,40.7,8,9,9,9,9,9,9
+SUMITOMO ELECTRIC,Sumitomo Electric,45.5,5.2,0.0,5.1,14.3,8.1,0.0,12.8,50.4,56.9,47.6,36.7,41.5,50.6,36.4,10,10,10,10,10,8,10

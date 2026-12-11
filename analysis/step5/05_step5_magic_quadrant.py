@@ -78,7 +78,7 @@ Q.sort_values(["category", "future"], ascending=[True, False]).round(1)
 # %%
 COL = {"Leader": NAVY, "Challenger": BLUE, "Visionary": GREEN, "Niche player": MID}   # orange is kept for the recommended firm (Step 6)
 
-def draw(q, xm, ym, title, fname=None, ax=None, highlight=None, xlabel="Completeness of vision · future score (Step 4, 100 = average firm)",
+def draw(q, xm, ym, title, fname=None, ax=None, highlight=None, xlabel="Completeness of vision · future score (Step 4: mean probability that a newest family becomes highly cited, %)",
          ylabel="Ability to execute · present score (Step 3)", small=False):
     own = ax is None
     if own:
@@ -120,7 +120,7 @@ draw(Q, XM, YM, "The Magic Quadrant of utility-scale storage: who is strong toda
 #   filings. All three are large groups: partners, not targets (tutorial 50).
 # - **Niche players: Rongke Power and Lotte Chemical**, both flow-battery specialists with little new.
 #
-# Present and future are **not correlated** (ρ −0.03): the quadrant is not one ranking drawn twice. Note how close the
+# Present and future are **not positively correlated** (ρ −0.19): the quadrant is not one ranking drawn twice. Note how close the
 # horizontal line is to four firms (LG 72.0, Toyota 70.7, Siemens 70.6, Huawei 70.2 against a median of 71.3): their side
 # of the line needs the uncertainty of §2.
 
@@ -181,26 +181,27 @@ ax.set(xlabel="future score (Step 4) · 90% bootstrap interval", ylabel="present
 fig.tight_layout(); fig.savefig(OUT / "2_quadrant_uncertainty.png", dpi=170); plt.show()
 
 # %% [markdown]
-# **Reading.** Five firms are in their category in more than 90% of the draws or close to it: Sumitomo Electric
-# (Challenger, 100%), Lotte Chemical and Rongke Power (Niche, 98% and 94%), **Toyota (Visionary, 89%;** in the other 11% a
-# Leader: its future score is in the top half in every draw) and Sungrow (Leader, 81%). Huawei, Panasonic and ESS Tech are
-# in their category three times out of four (ESS Tech is otherwise a Leader: its future score is close to the vertical
-# line). Two positions are genuinely open: **LG** (Leader 49%, Visionary 42%: its present score sits on the line) and
-# **Siemens** (Visionary 57%). With any weights for the present score the probabilities fall by 0.05–0.2 but the order stays.
+# **Reading.** Five firms are in their category in 86% of the draws or more: Sumitomo Electric (Challenger, 100%), Rongke
+# Power (Niche, 94%), Panasonic (Challenger, 90%), **Toyota (Visionary, 89%;** in the other 11% a Leader: its future score
+# is in the top half in every draw) and Lotte Chemical (Niche, 86%). Huawei (77%), Siemens (68%) and ESS Tech (63%;
+# otherwise a Leader, its future score being close to the vertical line) follow. Two positions are genuinely open:
+# **LG** (Leader 53%, Visionary 46%: its present score sits on the line) and **Sungrow** (Leader 50%, Challenger 38%: its
+# future score sits on the line). With any weights for the present score the probabilities fall by 0.05–0.3 but the order
+# of the clear cases stays.
 
 # %% [markdown]
 # ## 3 · Does the picture survive other choices?
 # The quadrant is redrawn with the other scores of Steps 3 and 4: the present score combined as a ratio to the mean
-# instead of RRF, or with equal weights; the future score from the patent-level model (mean predicted probability) instead
-# of the recipe, from the tutorial's year-only target, or from the latest filings (2023–2024). For each firm: how many of
+# instead of RRF, or with equal weights; the future score from the rule-based recipe for Enel (Step 4, §6) instead of the
+# model, from the tutorial's year-only target, or from the latest filings (2023–2024). For each firm: how many of
 # the variants keep it in the same category.
 
 # %%
 ratio = present["ratio-to-mean score"]
 equal = S.combine(ind, {k: 1 for k in PRESENT_W}, "rrf")
 PV = {"present: RRF, our weights (main)": Q.present, "present: ratio to mean": ratio, "present: equal weights": equal}
-FV = {"future: rule-based recipe (main)": Q.future,
-      "future: model, mean probability": frob["prediction-based (model, chosen aggregation)"],
+FV = {"future: model, mean probability (main)": Q.future,
+      "future: rule-based recipe": frob["rule-based recipe"],
       "future: model with the tutorial's target": frob["target: year-only cohort (tutorial)"],
       "future: latest filings 2023-24": frob["years: latest 2023–2024"]}
 var = {}
@@ -223,9 +224,9 @@ stab
 
 # %%
 fig, axs = plt.subplots(1, 3, figsize=(17, 5.4))
-Qm = Q.copy(); Qm["future"] = frob["prediction-based (model, chosen aggregation)"].reindex(FIRMS) * 100
-draw(Qm, Qm.future.median(), YM, "Future from the patent-level model", ax=axs[0], small=True,
-     xlabel="mean predicted probability, newest families (%)")
+Qm = Q.copy(); Qm["future"] = frob["rule-based recipe"].reindex(FIRMS) * 100
+draw(Qm, Qm.future.median(), YM, "Future from the rule-based recipe", ax=axs[0], small=True,
+     xlabel="rule-based score (100 = average firm)")
 Qe = Q.copy(); Qe["present"] = equal.reindex(FIRMS)
 draw(Qe, XM, Qe.present.median(), "Present with equal weights", ax=axs[1], small=True, ylabel="present score, equal weights")
 Ql = Q.copy(); Ql["future"] = frob["years: latest 2023–2024"].reindex(FIRMS) * 100
@@ -252,10 +253,10 @@ print("Spearman present vs future:", round(spearmanr(Q.present, Q.future).statis
 
 # %% [markdown]
 # **Reading.** Momentum has changed hands. The flow-battery specialists that lead the present score (ESS Tech 1st,
-# Sumitomo Electric 2nd) fall to 6th and 10th tomorrow; Rongke Power and Lotte Chemical stay at the bottom. The firms
-# gaining are those working on **system integration, power conversion, grid control and vehicle batteries used for the
-# grid** (Toyota 6th → 1st, Huawei 8th → 2nd, LG 5th → 3rd, Siemens 7th → 5th): the same shift seen in the hot subfields of
-# Step 4 and in the segment profiles of Step 6.
+# Sumitomo Electric 2nd) fall to 6th and 10th tomorrow; Panasonic falls from 4th to 9th. The firms gaining are those
+# working on **system integration, power conversion, grid control and vehicle batteries used for the grid** (Toyota 6th →
+# 1st, LG 5th → 2nd, Huawei 8th → 3rd, Siemens 7th → 4th): the same shift seen in the hot subfields of Step 4 and in the
+# segment profiles of Step 6.
 
 # %%
 result = Q.join(tab[["P(own category)", "P(own category), any present weights", "P(top half today)", "P(top half tomorrow)"]]) \

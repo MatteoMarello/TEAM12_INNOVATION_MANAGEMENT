@@ -1,6 +1,6 @@
 {
  "median_present": 71.32,
- "median_future": 102.0,
+ "median_future": 14.9,
  "categories": {
   "ESS Tech": "Challenger",
   "Sumitomo Electric": "Challenger",
@@ -15,15 +15,15 @@
  },
  "p_own_category": {
   "Sumitomo Electric": 1.0,
-  "Lotte Chemical": 0.98,
   "Rongke Power": 0.94,
+  "Panasonic": 0.9,
   "Toyota (with PPES)": 0.89,
-  "Sungrow": 0.81,
-  "Panasonic": 0.77,
+  "Lotte Chemical": 0.86,
   "Huawei": 0.77,
-  "ESS Tech": 0.76,
-  "Siemens": 0.57,
-  "LG": 0.49
+  "Siemens": 0.68,
+  "ESS Tech": 0.63,
+  "LG": 0.53,
+  "Sungrow": 0.5
  },
- "spearman_present_future": -0.03
+ "spearman_present_future": -0.19
 }

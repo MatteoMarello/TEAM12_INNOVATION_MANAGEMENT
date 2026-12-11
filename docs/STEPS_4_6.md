@@ -29,17 +29,17 @@ TIP runs PATSTAT on BigQuery; the scripts are run in a TIP terminal from a clone
 | Target: top 20% of 3-year citations within **priority year × first office** | tutorial: within priority year | year-only: highly cited 22% CN, 30% US, 4–8% JP/KR/Europe-first; ours: 14–20% everywhere | tutorial target as robustness (ρ 0.89) |
 | Four models with fixed defaults (logit, SVM, random forest, XGBoost) | tutorial 6.5 | no tuning on test years | SHAP (Lundberg & Lee 2017) |
 | Baselines: each ingredient alone, chance; patent count at firm level | kick-off: *beat the baselines* | — | bootstrap CI of the AP gain |
-| **Rolling back-test**: time frozen 5 times (2014–2018), 48–68 firms each, three outcomes, permutation null | kick-off: *freeze time at T… compare with baselines* | one freeze (23 firms, first version) was too noisy: a random score reached ρ 0.30 | — |
+| **Rolling back-test**: time frozen 5 times (2014–2018), 35–58 firms each, only data public at each freeze (checked in `8_backtest_observability.csv`), three outcomes, permutation null | kick-off: *freeze time at T… compare with baselines* | one freeze (23 firms, first version) was too noisy: a random score reached ρ 0.30 | — |
 | Score handed to Step 5 chosen by a rule fixed in advance (best mean ρ on the two quality outcomes, among candidates) | tutorial: choose rule-based or prediction-based and say why | — | rule vs model on the ten firms: ρ 0.93 |
 | Rule-based weights for Enel (growth .20, hot subfields .20, new recombination .15, text novelty .15, originality .10, science .10, reach .10) | tutorial section 5 (*argue the weights*) | Enel needs where storage is going, from firms that move and protect abroad | Monte Carlo weights: Toyota top 3 in 97–100% |
 
 **Results.**
 - Patent level: logistic regression AP **0.248** on 2016–19 (best single ingredient 0.199, chance 0.170; gain CI [0.034, 0.063]); on the newest 2020–22 families AP 0.235–0.255 vs 0.16. Ingredients that raise the odds: family size at publication, team, science, recent prior art, breadth.
 - Firm level: predicted vs actual share of highly cited newest families ρ 0.78 (ten firms), 0.30 (63 companies).
-- Back-test: rule-based recipe ρ 0.27 [0.14, 0.39] with later quality and 0.29 [0.18, 0.38] with 5-year citations; model mean 0.16 and 0.33; patent count −0.20 and −0.05; chance 95th percentile 0.13 and 0.10. Size predicts later *activity*, not later *quality*.
-- Future score: Toyota 173, Huawei 148, LG 138, Sungrow 120, Siemens 111, ESS Tech 93, Panasonic 75, Rongke 51, Lotte 47, Sumitomo Electric 46. Present vs future ρ −0.03.
+- Back-test (v1.0, tightened to publication dates after an external review): model mean ρ 0.22 [0.06, 0.36] with later quality and 0.43 [0.33, 0.51] with 5-year citations, chosen by the rule fixed in advance; rule-based recipe 0.17 and 0.22; patent count −0.05 and 0.15; chance 95th percentile 0.15 and 0.10. The firm's past highly cited share (a baseline) is better on 5-year citations (0.63) but not on later quality (0.19): track record and newest filings carry different information, hence two axes.
+- Future score (mean probability that a newest family becomes highly cited; sector 16%): Toyota 28%, LG 22%, Huawei 18%, Siemens 16%, Sungrow 15%, ESS Tech 15%, Lotte 13%, Rongke 13%, Panasonic 13%, Sumitomo Electric 11%. Toyota first in every bootstrap draw and every variant; rule-based recipe as a variant (Toyota 173, first; second without the hot-subfields indicator, `6_rule_leave_one_out.csv`). Present vs future ρ −0.19.
 
-**Limits.** Citations are technological impact, not profit; 48–68 firms per freeze give wide intervals; LG (17 newest families) and Lotte (5) are uncertain; the perimeter is a safe, not a complete, filter.
+**Limits.** Citations are technological impact, not profit; 35–58 firms per freeze give wide intervals; LG (17 newest families) and Lotte (5) are uncertain; the perimeter is a safe, not a complete, filter.
 
 ## Step 5 · Magic Quadrant
 
@@ -55,15 +55,15 @@ TIP runs PATSTAT on BigQuery; the scripts are run in a TIP terminal from a clone
 
 ## Step 6 · Recommendation
 
-**Enel should ally with Toyota Motor (with PPES), a Visionary, through a co-development alliance that turns Toyota's
+**Enel should ally with Toyota Motor (with its battery affiliates PPES and Toyota Battery), a Visionary, through a co-development alliance that turns Toyota's
 vehicle and second-life batteries into grid storage managed by Enel, with a joint-venture option in 2029.**
 
 | Lecture step | Evidence |
 |---|---|
 | AS-IS → TO-BE | Enel's 255 families: grid control 48%, digital 36%, PV 21%, EV charging 13% (2015–24); only 4 in the sector. TO-BE: GW-scale and longer-duration storage (MACSE: 5.7–8 h projects), flexibility (10+ GW), EU rule on high-risk PCS suppliers |
 | Category from the gap | Enel has the market, lacks the technology → Visionary; all Visionaries are large → partner |
-| Choose | Visionaries/Leaders; EU rule excludes Huawei, Sungrow, Rongke; Toyota: 83% of newest families on grid services, 57% on battery systems; LG's BESS/PCS is generic supply (buy from the market) |
-| VRIO | V: future 1st, 48% of newest families highly cited (sector 16%) · R: RTA 7.6 in EV charging & V2G (others ≤ 0.6) · I: 83% filed in ≥ 2 offices at publication, originality 0.74 (highest), in the sector since 1997 · O: Sweep systems with JERA, TEPCO, Mazda; V2G pilots with US utilities; European energy partnerships; existing Enel X Way charging partnership |
+| Choose | Visionaries/Leaders; EU funding rule on high-risk inverters/PCS is a funding risk for Huawei, Sungrow, Rongke (not a ban on partnering; Toyota leads Huawei on fit anyway); Toyota: 83% of newest families on grid services, 57% on battery systems; LG's BESS/PCS is generic supply (buy from the market) |
+| VRIO | V: future 1st, 48% of newest families highly cited (sector 16%) · R: RTA 7.6 in EV charging & V2G (others ≤ 0.6), 13.2 on strict V2G (others ≤ 0.5); 24 of 42 newest families use vehicle batteries as grid resources (read one by one) · I: 83% filed in ≥ 2 offices at publication, originality 0.74 (highest), in the sector since 1997 · O: Sweep systems with JERA, TEPCO, Mazda; V2G pilots with US utilities; European energy partnerships; existing Enel X Way charging partnership |
 | Scope, size, experience, ambidexterity | 14 CPC subclasses, 9 segments; ~16 sector families a year; since 1997; present rank 6 → future rank 1 |
 | Core / specialised / generic | aggregating batteries into grid services = Enel core; vehicle-battery and battery-management technology = non-core specialised → **ally** |
 | Overlap | 56% of Toyota's CPC groups are Enel's groups (LG 30%); Toyota covers 10% of Enel's groups → high absorptive capacity, low conflict |

@@ -1,0 +1,12 @@
+# Steps 1-6 (analysis notebooks). Step 0 (classifier) uses ../requirements.txt.
+pandas>=2.2,<3
+numpy>=1.26
+scipy>=1.11
+scikit-learn==1.7.2
+xgboost>=2.0
+shap>=0.45
+matplotlib>=3.8
+pymannkendall>=1.4
+jupytext>=1.16
+nbconvert>=7
+pytest>=8

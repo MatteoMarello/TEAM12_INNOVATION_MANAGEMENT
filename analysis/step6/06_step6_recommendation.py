@@ -174,7 +174,8 @@ choose = pd.DataFrame({"name": pd.Series(NAME), "category (Step 5)": quad.catego
                        "P(category)": quad["P(own category)"], "future score": future["future score"],
                        "present score": present["present score (RRF)"]}).join(fit.round(0)).join(ov.round(0))
 choose["large group (partner, not target)"] = quad["large group"]
-choose["EU high-risk supplier rule (inverters/PCS)"] = ["applies (China)" if f in CHINA else "—" for f in FIRMS]
+choose["EU funding rule on high-risk inverters/PCS"] = ["applies (China)" if f in CHINA else "—" for f in choose.index]  # by firm id
+assert all((choose.loc[f, "EU funding rule on high-risk inverters/PCS"] != "—") == (f in CHINA) for f in choose.index)
 choose = choose.sort_values("future score", ascending=False).round(2)
 choose.to_csv(OUT / "2_choose.csv")
 choose
@@ -186,19 +187,29 @@ choose
 #    Siemens) and at the Leaders (Sungrow, LG). The Challengers and Niche players (ESS Tech, Sumitomo Electric, Panasonic,
 #    Rongke Power, Lotte Chemical) are strong on flow batteries and cells **filed before 2020**, and their newest filings are
 #    below the average firm: buying them would buy the sector's past.
-# 2. **Usable under the EU rules.** Huawei and Sungrow (and Rongke Power) are Chinese suppliers of power conversion and
-#    integration: exactly the components the EU now excludes from funded projects. They remain benchmarks, not partners.
+# 2. **Usable in EU-funded projects.** Since April 2026 the Commission's interim guidance makes solar and storage projects
+#    that use inverters or power conversion systems (PCS) from high-risk countries, China first, ineligible for EU funding,
+#    EIB loans included. The rule restricts *funding*, not partnerships: it does not forbid working with Huawei, Sungrow or
+#    Rongke Power. But Huawei's and Sungrow's storage offer is built on their own PCS, so in Enel's EU-funded plants a core
+#    partnership with them carries a funding risk; we keep the three as benchmarks. **The pick does not rest on this
+#    filter**: on fit with Enel's gap Toyota is ahead of Huawei too (point 3 and §3.1).
 # 3. **Fit with the gap.** Among the remaining Visionaries and Leaders, **Toyota (with PPES)** has the largest share of
-#    newest families in grid services (83%: control, V2G, battery management) and also files on battery systems (57%);
+#    newest families in grid services (83%: control, V2G, battery management; Huawei 51%, Siemens 29%) and also files on
+#    battery systems (57%); read one by one, 24 of its 42 newest families use vehicle batteries as grid resources (§3.1);
 #    Siemens is spread over hydrogen, thermal storage and wind-plant control. LG's newest filings cover battery storage
-#    systems (88%) and power conversion (65%) even better, but they are only 17, falling (a fifth of the sector's growth),
-#    and its category is open (Leader 49%, Visionary 42%). More importantly, what LG offers is **BESS hardware, which Enel
-#    can buy from several non-Chinese makers**: for Enel it is a non-core, generic input (lecture: *buy it from the market*),
-#    not a gap that needs an alliance.
+#    systems (88%) and power conversion (65%) even better, and it is second in the future score; but they are only 17,
+#    falling (a fifth of the sector's growth), and its category is open (Leader 53%, Visionary 46%). The real question is
+#    **what Enel needs a partner for**. To *buy* BESS hardware, LG is the natural supplier, one of several non-Chinese
+#    makers: a generic input (lecture: *buy it from the market*), a procurement decision. To *co-develop* the use of vehicle
+#    batteries, new and second-life, as grid resources, which no one sells off the shelf, Toyota is the only one of the ten
+#    with a portfolio there. That gap needs an alliance; the hardware does not.
 # 4. **Robustness.** Toyota is first in the future score under every variant of Step 4, a Visionary in 89% of the draws and
 #    in all twelve combinations of Step 5; 48% of its newest families did become highly cited by 2025 (sector: 16%).
 #
-# **The pick: Toyota Motor (with its battery company Primearth EV Energy, PPES) — a large Visionary.**
+# **The pick: Toyota Motor with its battery affiliates — a large Visionary.** In our data the Toyota group includes Prime
+# Planet Energy & Solutions (PPES, Toyota 51% / Panasonic 49%) and Toyota Battery (formerly Primearth EV Energy, wholly
+# owned since 2024); the pilot's counterparty would be Toyota Motor (Toyota Motor Europe), with the affiliate that owns
+# the relevant inventions.
 #
 # ## 3 · Explain: why is Toyota strong?
 # ### 3.1 Its core competences, from its patents
@@ -233,10 +244,58 @@ top_groups.rename(columns={"docdb_family_id": "Toyota newest families"})
 # adjustment, aggregation servers, smart-grid information processing, charge/discharge control of vehicles connected to the
 # grid, battery management (CPC H02J 3, H02J 7, H02J 13, B60L 53/55/58, G06Q 50). Its RTA in **EV charging & V2G** is 7.6,
 # against at most 0.6 for the other nine firms; it is also specialised in battery storage (1.4) and at the sector average
-# in grid control (1.0). All ten of its most used CPC groups are groups where Enel also files (absorptive capacity). Its PPES battery company and its stationary *Sweep* system,
+# in grid control (1.0). All ten of its most used CPC groups are groups where Enel also files (absorptive capacity). Its battery affiliates and its stationary *Sweep* system,
 # which reuses vehicle batteries of mixed chemistries on the grid (with JERA since 2022, with Mazda since 2025, with TEPCO
 # on a wind farm), give it the hardware side.
 #
+# ### 3.1b A closer look: Toyota's 42 newest families, and V2G in the strict sense
+# Two checks before resting the recommendation on Toyota (review of our pitch). (1) The segment *EV charging & V2G* also
+# contains one-way charging: is Toyota's specialisation really about the grid? (2) The "grid services" share pools three
+# segments: what are the 42 families actually about? We read each family's title and abstract and put it in one category
+# (`inputs/toyota_2020_22_reading.csv`, family IDs only), and we recomputed the RTA on a **strict V2G** subset: families of
+# the EV segment whose title or abstract names vehicle-to-grid/home, bidirectional power, a virtual power plant, demand
+# response, or discharging/exchanging power with the grid.
+
+# %%
+reading = pd.read_csv("inputs/toyota_2020_22_reading.csv")
+t42 = set(newest.loc[newest.entity == "TOYOTA MOTOR", "docdb_family_id"])
+assert set(reading.docdb_family_id) == t42, "the reading must cover exactly Toyota's newest in-perimeter families"
+read_tab = reading["category (read from title and abstract)"].value_counts().rename("families").to_frame()
+read_tab["share (%)"] = (100 * read_tab.families / len(reading)).round(0)
+read_tab.to_csv(OUT / "3_toyota_42_reading.csv")
+txt = (step0.drop_duplicates("docdb_family_id").set_index("docdb_family_id")[["appln_title", "appln_abstract"]]
+       .fillna("").agg(" ".join, axis=1).str.lower())
+STRICT_V2G = (r"vehicle[- ]to[- ](grid|home|building)|\bv2[ghbx]\b|bidirectional|bi-directional|virtual power plant|\bvpp\b|"
+              r"demand response|discharg\w*[^.]{0,80}(grid|network|power system|distribution)|"
+              r"(supply|feed)\w*[^.]{0,40}(to|into) the (power )?(grid|network)|exchang\w* (of )?(electric )?power")
+ev = set(seg.loc[seg.segment == "EV charging & V2G", "docdb_family_id"])
+strict = {f for f in ev if f in txt.index and re.search(STRICT_V2G, txt[f])}
+n_all = p15.docdb_family_id.nunique(); n_ev = p15.docdb_family_id[p15.docdb_family_id.isin(ev)].nunique()
+n_st = p15.docdb_family_id[p15.docdb_family_id.isin(strict)].nunique()
+v2g_tab = pd.DataFrame({NAME[f]: {"families 2015-22": p15[p15.entity == f].docdb_family_id.nunique(),
+                                  "EV charging & V2G": p15[(p15.entity == f) & p15.docdb_family_id.isin(ev)].docdb_family_id.nunique(),
+                                  "strict V2G": p15[(p15.entity == f) & p15.docdb_family_id.isin(strict)].docdb_family_id.nunique()}
+                        for f in FIRMS}).T
+v2g_tab["RTA, EV charging & V2G"] = (v2g_tab["EV charging & V2G"] / v2g_tab["families 2015-22"]) / (n_ev / n_all)
+v2g_tab["RTA, strict V2G"] = (v2g_tab["strict V2G"] / v2g_tab["families 2015-22"]) / (n_st / n_all)
+v2g_tab = v2g_tab.sort_values("RTA, strict V2G", ascending=False).round(2)
+v2g_tab.to_csv(OUT / "3_v2g_strict_rta.csv")
+print(f"strict V2G: {n_st} of the {n_ev} perimeter families of the EV segment, 2015-22")
+display(read_tab); v2g_tab
+
+# %% [markdown]
+# **Reading.** Read one by one, Toyota's 42 newest families are: **24 (57%) about vehicle batteries used as grid resources**
+# (charging *and discharging* control of fleets, vehicle-to-home, virtual power plants, demand response, settlement of the
+# energy exchanged with the grid), **10 (24%) about grid and microgrid energy management** without a vehicle in the
+# abstract, **7 (17%) stationary storage** (5 redox-flow batteries; 2 battery cabinets that charge and discharge on the
+# grid's demand-response requests) and 1 cell module. So 34 of 42 (81%) are about operating batteries for the grid; one-way
+# charging is not what drives the specialisation. On the **strict V2G** subset Toyota's RTA rises to **13.2** (16 of its 62
+# families of 2015–2022), against 0.5 for Siemens and 0 for the eight others. *Second life* does not appear in these
+# abstracts: Toyota's evidence there is its deployed *Sweep* systems (JERA, 485 kW / 1,260 kWh, grid-connected since
+# October 2022, built from reclaimed hybrid and electric-vehicle batteries of mixed chemistries), not its recent patents.
+# The pilot should therefore lead with V2G and aggregation, where the patents are, and test second life as a second step.
+
+# %% [markdown]
 # ### 3.2 VRIO with patent evidence (Step 6 lecture)
 
 # %%
@@ -266,9 +325,9 @@ rta_v2g = pd.Series({NAME[f]: rta(f).get("EV charging & V2G", 0) for f in FIRMS}
 print("RTA in EV charging & V2G, ten firms:", rta_v2g.round(1).to_dict())
 VRIO = pd.DataFrame([
     ["Value", "does it create economic value?",
-     f"future score {future.loc['TOYOTA MOTOR', 'future score']:.0f} (1st of 10, under every variant); 48% of its newest families became highly cited by 2025 vs 16% in the sector; model probability 28% (1st)", "yes"],
+     f"future score {future.loc['TOYOTA MOTOR', 'future score']:.0f}% (mean probability that a newest family becomes highly cited; 1st of 10 under every variant and in every bootstrap draw); 48% of its newest families became highly cited by 2025 vs 16% in the sector", "yes"],
     ["Rarity", "do few competitors have it?",
-     f"RTA {rta_v2g.iloc[0]:.1f} in EV charging & V2G, the highest of the ten (next: {rta_v2g.index[1]} {rta_v2g.iloc[1]:.1f}); RTA {RTA.loc['Battery energy storage (any chemistry)', 'Toyota (with PPES)']:.1f} in battery storage; among the ten, only Toyota joins vehicle batteries and grid management; the sector's grid-control filings come mostly from Chinese grid companies, which are not suppliers", "yes"],
+     f"RTA {rta_v2g.iloc[0]:.1f} in EV charging & V2G, the highest of the ten (next: {rta_v2g.index[1]} {rta_v2g.iloc[1]:.1f}); {v2g_tab.iloc[0]['RTA, strict V2G']:.1f} on strict V2G (others at most {v2g_tab.iloc[1:]['RTA, strict V2G'].max():.1f}); RTA {RTA.loc['Battery energy storage (any chemistry)', 'Toyota (with PPES)']:.1f} in battery storage; among the ten, only Toyota joins vehicle batteries and grid management; the sector's grid-control filings come mostly from Chinese grid companies, which are not suppliers", "yes"],
     ["Imitability", "is it costly to imitate?",
      f"{prof.loc['newest families filed in >= 2 offices or PCT (%)', 'Toyota (with PPES)']:.0f}% of newest families protected in >= 2 offices at publication; originality {prof.loc['originality of newest families (mean)', 'Toyota (with PPES)']}, highest of the ten; filing in the sector since {prof.loc['first family in the sector (experience)', 'Toyota (with PPES)']}; the know-how needs a vehicle fleet and a battery maker (PPES)", "yes"],
     ["Organization", "can it exploit it? (qualitative)",
@@ -299,8 +358,8 @@ VRIO
 #   partners in more countries; Enel's MACSE plants enter service in 2028–2029. Speed matters more than full control.
 #
 # **Recommendation.** *Enel should **ally with** Toyota Motor (with PPES), a **Visionary**, through a **co-development
-# alliance** that turns Toyota's vehicle and second-life batteries into grid storage managed by Enel, with an option for a
-# joint venture on second-life storage plants.*
+# alliance** that turns Toyota's vehicle batteries, first in use and then second-life, into grid resources managed by Enel,
+# starting with a pilot and with an option for a joint venture. LG remains Enel's candidate supplier of BESS hardware.*
 #
 # ### 4.2 Three arguments, each backed by a chart
 
@@ -330,7 +389,7 @@ axs[1].set(xlabel="share of newest in-perimeter families 2020–22 (%)", title="
 for f, r in choose.iterrows():
     is_t = f == "TOYOTA MOTOR"
     axs[2].scatter(r["target overlap: firm's CPC groups where Enel files (%)"], r["future score"], s=90,
-                   color=ORANGE if is_t else (MID if r["EU high-risk supplier rule (inverters/PCS)"] != "—" else NAVY), zorder=3,
+                   color=ORANGE if is_t else (MID if r["EU funding rule on high-risk inverters/PCS"] != "—" else NAVY), zorder=3,
                    marker="o" if r["large group (partner, not target)"] else "s")
     axs[2].annotate(r["name"], (r["target overlap: firm's CPC groups where Enel files (%)"], r["future score"]), xytext=(5, 4),
                     textcoords="offset points", fontsize=8.5, color=ORANGE if is_t else NAVY)
@@ -356,7 +415,15 @@ fig.tight_layout(); fig.savefig(OUT / "4_three_arguments.png", dpi=160); plt.sho
 # |---|---|---|---|
 # | 2027 | **V2G and demand-response pilot** in Italy and Spain, extending the Enel X Way charging partnership | charging points, flexibility platform (10 GW), access to the balancing markets | vehicles, bidirectional charging, power-management IP |
 # | 2028 | **second-life storage** (Sweep) at one Enel BESS or MACSE site | site, grid connection, operation, revenue stacking | second-life packs from its European fleet, Sweep control |
-# | 2029 | **go / no-go on a joint venture** for second-life storage plants in Europe | project pipeline and offtake | battery supply and technology |
+# | 2029 | **go / no-go on a joint venture** for vehicle-to-grid services and second-life storage plants in Europe | project pipeline and offtake | battery supply and technology |
+#
+# **Criteria fixed before the pilot** (the 2029 decision is only as good as what the pilot measures):
+# - *V2G:* power actually available in the contracted hours (share of the committed MW delivered when called); share of
+#   drivers whose departure charge target was met; battery degradation cost per MWh delivered to the grid;
+# - *second life:* cost per usable kWh against a new lithium BESS of the same duration; availability of the plant; volume
+#   of retired packs Toyota can commit in Italy and Spain per year;
+# - *go* if the V2G service is deliverable and paid at a margin and second-life cost per usable kWh is competitive;
+#   otherwise keep only the V2G service contract, or walk away.
 #
 # Governance (lecture: *contracts are incomplete*): a joint steering committee; IP rules agreed upfront (background stays
 # with its owner; foreground on the grid side to Enel, on the vehicle and battery side to Toyota; licences to each other);
@@ -374,8 +441,10 @@ fig.tight_layout(); fig.savefig(OUT / "4_three_arguments.png", dpi=160); plt.sho
 # systems from a non-Chinese maker), a procurement decision rather than a technology alliance. *ESS Tech* (Challenger, the
 # only buyable firm with a strong present): its newest filings are below the average and it is moving capital from iron-flow
 # to sodium-ion batteries (June 2026); at most a small minority stake as an option on long-duration storage. *Siemens*
-# (Visionary in 57% of draws): a partner for hybrid plants (wind, hydrogen, thermal storage) rather than for batteries.
-# *Huawei, Sungrow, Rongke Power*: excluded by the EU rules on high-risk suppliers.
+# (Visionary in 68% of draws): a partner for hybrid plants (wind, hydrogen, thermal storage) rather than for batteries.
+# *Huawei* (Visionary, third in the future score): strong in power conversion, weaker than Toyota on grid services (51% vs
+# 83%) and absent from V2G; and its PCS-based offer falls under the EU funding rule on high-risk inverters. *Sungrow,
+# Rongke Power*: benchmarks, for the same funding reason.
 #
 # ## 5 · Closing the loop: Enel's three questions
 
@@ -415,7 +484,7 @@ hot.round(1)
 # - ESS Tech, press release of 23 June 2026 (capital reallocated to sodium-ion) and Q2 2026 results.
 
 # %%
-summary = {"pick": "Toyota Motor (with PPES)", "category": "Visionary (large group)", "move": "co-development alliance, JV option 2029",
+summary = {"pick": "Toyota Motor (with battery affiliates PPES and Toyota Battery)", "category": "Visionary (large group)", "move": "co-development alliance, JV option 2029",
            "fit_newest_shares_pct": fit.loc["TOYOTA MOTOR"].round(0).to_dict(),
            "overlap_pct": ov.loc["TOYOTA MOTOR"].round(0).to_dict(),
            "enel_families": int(len(client)), "enel_in_sector": int(in_sector)}

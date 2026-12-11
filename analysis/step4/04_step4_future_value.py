@@ -27,7 +27,9 @@
 # 2. backward citations **counted per cited family**, a **12-month publication rule** for which citations exist at publication, X/Y share and age of the prior art (Han et al. 2022) (§2);
 # 3. text novelty with **backward IDF** (Kelly et al. 2021) on the whole sector, not on examples only (§2.7);
 # 4. hot subfields and new CPC pairs measured on the **whole Step-0 sector since the first filings**, CPC **Y tags excluded** (§2.5–2.6);
-# 5. a **firm-level back-test** frozen at the end of 2016, against three outcomes and five baselines, that chooses the aggregation and the score handed to Step 5 by a rule fixed in advance (§8).
+# 5. a **firm-level back-test** frozen five times (end of 2014–2018) with only what was public at each date, against three outcomes and five baselines, that chooses the aggregation and the score handed to Step 5 by a rule fixed in advance (§8).
+#
+# *Timing, precisely:* an ingredient is known **within 12 months of the family's first publication** (the search-report rule of §2); nothing after that, and never a forward citation.
 
 # %%
 import sys, json, warnings
@@ -378,9 +380,12 @@ lp = links[links.docdb_family_id.isin(PERIM)][["docdb_family_id", "entity", "yea
 RULE_W = {"growth": .20, "hot subfields": .20, "new recombination": .15, "text novelty": .15, "originality": .10,
           "science": .10, "reach": .10}
 
-def rule_indicators(firms, newest, before):
-    """Firm indicators on the newest families; growth = newest / before, relative to the sector."""
-    Z = lp.merge(X[FEATURES], left_on="docdb_family_id", right_index=True)
+def rule_indicators(firms, newest, before, L=None, sector_years=None):
+    """Firm indicators on the newest families; growth = newest / before, relative to the sector.
+    L: firm-family links with a `year` column (priority year by default; publication year in the back-test of §8);
+    sector_years: the same year for every perimeter family."""
+    L = lp if L is None else L
+    Z = L.merge(X[FEATURES], left_on="docdb_family_id", right_index=True)
     zn = Z[Z.year.between(*newest)]
     g = zn.groupby("entity")
     t = pd.DataFrame({"hot subfields": g.hot_group.mean(), "new recombination": g.new_pair.mean(),
@@ -389,8 +394,8 @@ def rule_indicators(firms, newest, before):
                       "reach": g.apply(lambda d: ((d.family_size_pub >= 2) | (d.pct_pub > 0)).mean())})
     nb = Z[Z.year.between(*before)].groupby("entity").docdb_family_id.nunique()
     nn = g.docdb_family_id.nunique()
-    sec = fam[fam.perimeter]
-    sector_ratio = sec.priority_year.between(*newest).sum() / sec.priority_year.between(*before).sum()
+    sy = fam.loc[fam.perimeter, "priority_year"] if sector_years is None else sector_years
+    sector_ratio = sy.between(*newest).sum() / sy.between(*before).sum()
     t["growth"] = ((nn + 1) / (nb.reindex(nn.index).fillna(0) + 1)) / sector_ratio
     t["families"] = nn
     return t.reindex(firms)
@@ -415,7 +420,34 @@ RI.sort_values("rule-based score", ascending=False).round(2).to_csv(OUT / "6_rul
 RI.sort_values("rule-based score", ascending=False).round(2)
 
 # %% [markdown]
-# **Reading.** Toyota (with its battery company PPES) leads the recipe: fast growth in the perimeter (×1.9 against the
+# **What drives each firm's score?** Each indicator is divided by the mean of the ten firms, so an indicator where most
+# firms are near zero can give a large number of points to the few that are not. Leave one indicator out (its weight shared
+# out proportionally among the others) and recompute: the table shows each firm's score and rank without each indicator.
+
+# %%
+LOO = {}
+for k in RULE_W:
+    w = {j: v for j, v in RULE_W.items() if j != k}
+    w = {j: v / sum(w.values()) for j, v in w.items()}
+    LOO[f"without {k}"] = rule_score(RI, w)
+LOO = pd.DataFrame(LOO)
+contrib = (RI[list(RULE_W)] / RI[list(RULE_W)].mean() * pd.Series(RULE_W) * 100).round(1)
+loo_tab = pd.concat([RI[["name", "rule-based score"]].assign(**{"rule-based score": RI["rule-based score"] * 100}),
+                     contrib.add_prefix("points from "), (LOO * 100).round(1),
+                     LOO.rank(ascending=False).astype(int).add_prefix("rank ")], axis=1).sort_values("rule-based score", ascending=False)
+loo_tab.round(1).to_csv(OUT / "6_rule_leave_one_out.csv")
+loo_tab[["name", "rule-based score"] + [c for c in loo_tab if c.startswith("points from")]].round(1)
+
+# %% [markdown]
+# **Reading.** Toyota stays first when any single indicator is removed **except hot subfields**: without it Huawei leads and
+# Toyota is second. Hot subfields gives Toyota about 70 of its 173 points, because 31% of its newest families enter CPC
+# groups that doubled against the sector while most of the ten firms are near zero. Huawei's lead in that variant rests on
+# growth (it drops to 7th without growth). So the recipe's ranking depends on how much Enel values *entering the
+# fast-growing subfields*; the model-based score, chosen in §8 by a rule fixed in advance, uses no such weighting and keeps
+# Toyota first (§9).
+
+# %% [markdown]
+# **Reading.** Toyota (with its battery affiliates) leads the recipe: fast growth in the perimeter (×1.9 against the
 # sector), the largest share of newest families in hot CPC groups (31%), high originality and wide protection. Huawei's
 # score comes from growth (×4.5: it entered utility-scale storage only after 2019); LG's from new combinations and hot
 # subfields, although its activity is shrinking. At the bottom, three present leaders: Sumitomo Electric, Lotte Chemical
@@ -479,12 +511,21 @@ lc.round(2)
 # after T; compare with baselines from the literature; beat the baselines*. One freeze with a handful of firms is too noisy
 # to tell scores apart (with 20–25 firms a random score reaches |ρ| ≈ 0.35 one time in ten), so we freeze time **five
 # times, at the end of 2014, 2015, 2016, 2017 and 2018**, and average. At each T:
-# - the model (the best one of §4) is trained on the families of 2005 to T−3, the last whose 3-year outcome was known at T
-#   (targets and thresholds computed on those families only, citations counted up to T);
-# - it scores each firm's **newest filings at T**, priority years T−2 and T−1 (published by T), with the same ingredients;
-#   the rule-based recipe is computed at T too (growth: T−2..T−1 vs T−6..T−3);
+# - **only what was public at T.** A family enters the test at T only if its first publication **and** the 12-month window
+#   in which §2 collects its backward citations both closed by 31 December of T; citations are counted only from documents
+#   published by T. The check is written for every freeze in `outputs/8_backtest_observability.csv` (and asserted in code);
+# - the model (the best one of §4) is trained on the families of 2005 to T−3 that pass this rule, the last whose 3-year
+#   outcome was known at T (targets and thresholds computed on those families only);
+# - it scores each firm's **newest families at T: those first published in T−2 or T−1**, with the same ingredients; the
+#   rule-based recipe is computed on the same families, with growth by publication year (T−2..T−1 vs T−6..T−3);
 # - firms: every company with at least 5 in-perimeter newest families at T (state-owned groups included: here we test the
 #   method, not the shortlist; universities and research bodies excluded).
+#
+# *Revision (v1.0).* A previous run selected the newest filings by **priority** year T−2..T−1: some of them were published
+# after T, and some backward citations arrived up to a year after T. An external review of our pitch caught it; we
+# tightened the rule above and re-ran everything downstream. What remains approximate: the sector reference sets of three
+# ingredients (growth of CPC groups, first appearance of a CPC pair, earlier texts) use families with an earlier priority
+# year, a few of which may still have been unpublished at that date.
 #
 # **What happened after T**, three outcomes named on the slide:
 # 1. **later quality**: share of the firm's families of T..T+3 that became highly cited (year × office cohorts; at least 5 families);
@@ -506,33 +547,45 @@ company = ents.type.str.startswith("firm") & ~(ents.index + " " + ents.display_n
     r"INSTITUTE|UNIVERSITY|ACADEMY|BUREAU|COMMISSION|DESIGN")
 cnt = lambda a, b: lp[lp.year.between(a, b)].groupby("entity").docdb_family_id.nunique()
 DT = fam[fam.perimeter].join(X[FEATURES])
+DT["t0"] = dates.groupby("docdb_family_id").t0_date.min().reindex(DT.index)       # first publication of the family
+lpP = lp.drop(columns="year").merge(DT.t0.dt.year.dropna().astype(int).rename("year"), left_on="docdb_family_id", right_index=True)
+cntP = lambda a, b: lpP[lpP.year.between(a, b)].groupby("entity").docdb_family_id.nunique()   # by publication year
+LAG = pd.Timedelta(days=365)                                                       # the 12-month rule of backward()
 CANDIDATES = ["model: mean", "model: top-decile share", "model: top-3 mean", "model: sum", "rule-based recipe"]
 OUTCOMES = ["1 later quality", "2 five-year citations", "3 later activity"]
-freezes = {}
+freezes, obs = {}, []
 for T in range(2014, 2019):
+    FREEZE = pd.Timestamp(f"{T}-12-31")
     D_T = DT.copy()
-    D_T["fwd3_T"] = s4.forward_window(D_T, fcit, H, T)
-    trT = D_T[D_T.priority_year.between(2005, T - 3) & D_T.fwd3_T.notna()].copy()
+    D_T["fwd3_T"] = s4.forward_window(D_T, fcit, H, T)                            # citing documents published by T
+    seen = D_T.t0.notna() & (D_T.t0 + LAG <= FREEZE)                               # published, and 12-month window closed, by T
+    trT = D_T[D_T.priority_year.between(2005, T - 3) & D_T.fwd3_T.notna() & seen].copy()
     trT["yT"] = s4.cohort_target(trT.fwd3_T, trT.priority_year, trT.office, TOP_SHARE)
-    newT = D_T[D_T.priority_year.between(T - 2, T - 1)].copy()
+    newT = D_T[seen & (D_T.t0.dt.year >= T - 2)].copy()                            # first published in T-2 or T-1
     newT["pT"] = MODELS[BEST]().fit(trT[FEATURES], trT.yT).predict_proba(newT[FEATURES])[:, 1]
-    nT = cnt(T - 2, T - 1)
+    assert (newT.t0 + LAG).max() <= FREEZE and (trT.t0 + LAG).max() <= FREEZE
+    obs.append({"freeze": FREEZE.date(), "families scored": len(newT), "their first publications": f"{newT.t0.min().date()} – {newT.t0.max().date()}",
+                "latest date any of their signals is known": (newT.t0 + LAG).max().date(), "training families": len(trT),
+                "latest date a training signal is known": (trT.t0 + LAG).max().date(), "citations counted up to": f"{T}-12-31",
+                "all known by the freeze": bool((newT.t0 + LAG).max() <= FREEZE and (trT.t0 + LAG).max() <= FREEZE)})
+    nT = cntP(T - 2, T - 1)
     firms_T = [f for f in nT[nT >= 5].index if company.get(f, False)]
     aggT = s4.aggregate(newT, lp, firms_T, "pT", newT.pT.quantile(0.90))
     sc = pd.DataFrame({"model: mean": aggT["mean"], "model: top-decile share": aggT.top_decile,
                        "model: top-3 mean": aggT.top3, "model: sum": aggT["sum"],
-                       "rule-based recipe": rule_score(rule_indicators(firms_T, (T - 2, T - 1), (T - 6, T - 3)), RULE_W)})
+                       "rule-based recipe": rule_score(rule_indicators(firms_T, (T - 2, T - 1), (T - 6, T - 3), lpP,
+                                                                       DT.t0.dt.year[seen | (DT.t0.dt.year < T - 2)]), RULE_W)})
     zT = lp.merge(newT[FEATURES], left_on="docdb_family_id", right_index=True).groupby("entity")
     sc["baseline: patent count"] = nT.reindex(firms_T)
     sc["baseline: family size at publication"] = zT.family_size_pub.mean()
     sc["baseline: originality"] = zT.originality.mean()
-    past = D_T[D_T.priority_year.between(T - 8, T - 3) & D_T.fwd3_T.notna()].copy()
+    past = D_T[D_T.priority_year.between(T - 8, T - 3) & D_T.fwd3_T.notna() & seen].copy()
     past["yP"] = s4.cohort_target(past.fwd3_T, past.priority_year, past.office, TOP_SHARE)
     sc["baseline: past highly cited share"] = lp.merge(past[["yP"]], left_on="docdb_family_id", right_index=True).groupby("entity").yP.mean()
     later = fam[fam.perimeter & fam.priority_year.between(T, T + 3)].copy()
     later["yL"] = s4.cohort_target(later.fwd3, later.priority_year, later.office, TOP_SHARE)
     ol = lp.merge(later[["yL"]], left_on="docdb_family_id", right_index=True).groupby("entity").yL.agg(["mean", "size"])
-    f5 = fam[fam.perimeter & fam.priority_year.between(T - 2, T - 1)].copy()
+    f5 = fam.loc[newT.index].copy()
     f5["rel5"] = f5.fwd5 / f5.groupby(["priority_year", "office"]).fwd5.transform("mean")
     oc = pd.DataFrame(index=firms_T)
     oc["1 later quality"] = ol["mean"].where(ol["size"] >= 5)
@@ -570,6 +623,7 @@ BT = BT.sort_values("quality outcomes (1, 2): mean rho", ascending=False)
 NULL95 = {o: np.percentile(null[o], 95) for o in OUTCOMES}
 BT.loc["chance (95th percentile of shuffled scores)", OUTCOMES] = [NULL95[o] for o in OUTCOMES]
 BT.round(2).to_csv(OUT / "8_backtest_rolling.csv")
+pd.DataFrame(obs).to_csv(OUT / "8_backtest_observability.csv", index=False)
 info = pd.DataFrame({"firms": {T: len(v[0]) for T, v in freezes.items()}, "training families": {T: v[2] for T, v in freezes.items()}})
 print("Freezes:", info.T.to_dict())
 BT[["1 later quality", "1 later quality · 90% CI", "2 five-year citations", "2 five-year citations · 90% CI",
@@ -594,20 +648,23 @@ fig.tight_layout(); fig.savefig(OUT / "8_backtest_rolling.png", dpi=160); plt.sh
 print("Chosen future score:", CHOSEN)
 
 # %% [markdown]
-# **Reading.** Frozen five times, with 48–68 companies each time, the future scores **did see the future**, and the
-# literature's simple baselines did not do better:
-# - the **rule-based recipe** has the highest average correlation with later quality (ρ 0.27, 90% interval 0.14–0.39) and
-#   with the 5-year citations of the newest filings (0.29, 0.18–0.38): both well above chance (95th percentile of shuffled
-#   scores: 0.13 and 0.10). It is the score chosen by the rule fixed in advance;
-# - the **model's mean** is close (0.16 and 0.33: the best of all on 5-year citations);
-# - the **patent count**, the lecture's first baseline, is *negatively* related to later quality (−0.20): size today does not
-#   announce quality tomorrow. Family size and the firm's past citation record do no better than our scores; originality
-#   alone comes close to the recipe, which contains it;
-# - sums and maxima (sum, top-3, top-decile) are worse on quality: they mostly measure size. Size predicts **later
-#   activity** instead (sum 0.19, patent count 0.17), where the recipe is slightly negative: firms whose newest filings
-#   look strong are not those that file more afterwards. Volume is the present axis' job (Step 3).
+# **Reading.** Frozen five times, with 35–58 companies each time and only what was public at each date:
+# - the **model's mean** has the highest average correlation of the candidate scores with later quality (ρ 0.22, 90%
+#   interval 0.06–0.36) and with the 5-year citations of the newest filings (0.43, 0.33–0.51): both above chance (95th
+#   percentile of shuffled scores: 0.15 and 0.10). By the rule fixed in advance it is the future score handed to Step 5;
+# - the **rule-based recipe** comes next on later quality (0.17) but is weaker on 5-year citations (0.22): the tightened
+#   test penalises it more than the model, and it is no longer the chosen score (it was in the previous run);
+# - the **patent count**, the lecture's first baseline, does not predict quality (−0.05 and 0.15; mean 0.05, inside the
+#   chance band): size today does not announce quality tomorrow. Family size at publication and originality alone also
+#   stay below the model;
+# - **one baseline beats us on one outcome**: the firm's own share of highly cited families in T−8..T−3 predicts the 5-year
+#   citations of its newest filings better (0.63) than any score built on the newest filings alone, while on later quality
+#   it is below the model (0.19 vs 0.22). A firm's track record and the promise of its newest filings carry partly
+#   different information: this is why the quadrant keeps two axes (Step 5) rather than replacing one with the other;
+# - nobody predicts **later activity** well (all |ρ| ≤ 0.24): who files more afterwards is a matter of size and strategy,
+#   the present axis' job (Step 3).
 #
-# The recipe and the model agree on the ten firms (ρ 0.93, §9): choosing one or the other changes little on the quadrant.
+# The model and the recipe agree on the ten firms (ρ 0.93, §9): choosing one or the other changes little on the quadrant.
 
 # %% [markdown]
 # ## 9 · The future score handed to Step 5, and its robustness
@@ -649,8 +706,8 @@ robust.round(2)
 # %% [markdown]
 # **Reading.** The firm ranking hardly depends on how the future score is built: the logistic model, the gradient-boosted
 # trees, the tutorial's year-only target, the target without self-citations and the latest filings (2023–2024) all agree
-# with the chosen recipe (ρ 0.78–0.96), and **Toyota is first under every variant**. The only outlier is the SVM
-# (ρ 0.32), the weakest model in §4 and §5.
+# with the chosen model-based score (ρ 0.73–0.96), the rule-based recipe too (0.93), and **Toyota is first under every
+# variant**. The only outlier is the SVM (ρ 0.28), the weakest model in §4 and §5.
 
 # %% [markdown]
 # **Uncertainty of the chosen score.** Each firm's newest families are resampled (1,000 bootstrap draws; growth, a count,
@@ -706,11 +763,14 @@ lohi = np.array([[np.percentile(RB[f], 5), np.percentile(RB[f], 95)] for f in o2
 ax.hlines(range(len(o2)), lohi[:, 0], lohi[:, 1], color=MID, lw=3)
 ax.scatter(o2["future score"], range(len(o2)), color=ORANGE, zorder=3, s=45)
 for i, (f, r) in enumerate(o2.iterrows()):
-    ax.text(lohi[i, 1] + 3, i, f"{int(r['newest families 2020-22'])} newest families", va="center", fontsize=8, color=GREY)
+    ax.text(lohi[i, 1] + (0.5 if CHOSEN in AGGCOL else 3), i, f"{int(r['newest families 2020-22'])} newest families", va="center", fontsize=8, color=GREY)
 ax.set_yticks(range(len(o2)), o2.name)
-ax.axvline(100, color=GREY, ls="--", lw=1)
-ax.text(101, -.45, "average of the ten firms", color=GREY, fontsize=8)
-ax.set(xlabel="future score (100 = average firm), with 90% bootstrap interval",
+MODEL_SCORE = CHOSEN in AGGCOL
+ref = o2["future score"].mean() if MODEL_SCORE else 100
+ax.axvline(ref, color=GREY, ls="--", lw=1)
+ax.text(ref * 1.01, -.45, "average of the ten firms", color=GREY, fontsize=8)
+ax.set(xlabel=("future score: mean probability (%) that a newest family becomes highly cited" if MODEL_SCORE else
+               "future score (100 = average firm)") + ", with 90% bootstrap interval",
        title="Future score: where each firm's newest filings (2020–22) are heading")
 fig.tight_layout(); fig.savefig(OUT / "9_future_score.png", dpi=160); plt.show()
 
@@ -731,22 +791,22 @@ summary
 
 # %% [markdown]
 # ## 10 · What Step 4 hands to Step 5
-# - **The future score** of the ten firms: the rule-based recipe for Enel (§6), chosen by a back-test fixed in advance
-#   (§8: five freezes, 48–68 firms each, better than chance and than the literature's baselines), on each firm's newest
-#   families 2020–2022; 100 = the average firm. `outputs/step4_future_score.csv`, with the bootstrap draws in
-#   `outputs/9_future_bootstrap.csv`.
-# - **The ranking**: Toyota (with PPES) 173, Huawei 148, LG 138, Sungrow 120, Siemens 111 above the average; ESS Tech 93,
-#   Panasonic 75, Rongke Power 51, Lotte Chemical 47, Sumitomo Electric 46 below it. Toyota and Huawei are in the top three
-#   in 96–99% of the bootstrap draws; Rongke, Lotte and Sumitomo are always in the last four. LG (17 newest families) and
-#   Lotte (5) have wide intervals.
-# - **Present and future are not correlated** (ρ −0.03): the firms strong today (ESS Tech, Sumitomo Electric, Sungrow) are
-#   not, in general, those whose newest filings look strongest. This is what the quadrant needs (Step 5): two axes that
-#   carry different information.
-# - **The patent-level model** (logistic regression, 19 ingredients at publication) is the validated engine behind it:
-#   AP 0.248 vs 0.199 for the best single ingredient on 2016–2019, confirmed on 2020–2022 (0.235–0.255 vs 0.16 chance), and
-#   its firm ranking agrees with the recipe (ρ 0.93) and with what actually happened to the newest families (ρ 0.78).
+# - **The future score** of the ten firms: the **model's mean**, the average probability, according to the patent-level model
+#   (§4), that each newest family (2020–2022) becomes highly cited, chosen by a back-test fixed in advance (§8: five
+#   freezes, 35–58 firms each, only data public at each freeze; better than chance and than the patent count).
+#   `outputs/step4_future_score.csv`, with the bootstrap draws in `outputs/9_future_bootstrap.csv`. Sector base rate: 16%.
+# - **The ranking**: Toyota (with PPES) 28%, LG 22%, Huawei 18%, Siemens 16%, Sungrow 15%, ESS Tech 15%, Lotte Chemical
+#   13%, Rongke Power 13%, Panasonic 13%, Sumitomo Electric 11%. Toyota is first in every bootstrap draw (rank interval
+#   1–1), under every variant of §9 and under the rule-based recipe (173, §6); LG and Huawei are in the top three in 99%
+#   and 94% of the draws.
+# - **Present and future are not positively correlated** (ρ −0.19): the firms strong today (ESS Tech, Sumitomo Electric,
+#   Sungrow) are not, in general, those whose newest filings look strongest. This is what the quadrant needs (Step 5).
+# - **The patent-level model** (logistic regression, 19 ingredients known within a year of first publication) is the
+#   validated engine: AP 0.248 vs 0.199 for the best single ingredient on 2016–2019, confirmed on 2020–2022 (0.235–0.255
+#   vs 0.16 chance); its firm ranking agrees with what actually happened to the newest families (ρ 0.78 on the ten firms,
+#   0.30 on the 63 companies with at least 10 newest families).
 #
 # **Limits.** Citations measure technological impact, not profits (lecture: *the target is a theoretical decision*); the
-# firm-level validation has 48–68 firms per freeze, so its intervals are wide; DOCDB loads Chinese citations with a delay,
+# firm-level validation has 35–58 firms per freeze, so its intervals are wide; DOCDB loads Chinese citations with a delay,
 # which is why 2023–2024 are only a robustness check; the perimeter rule (Step 3) is a safe filter, not a complete one.
 

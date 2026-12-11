@@ -1,11 +1,11 @@
-,name,category (Step 5),P(category),future score,present score,"grid services (control, V2G, BMS)","BESS (systems, safety)",power conversion,long duration (> 6 h),target overlap: firm's CPC groups where Enel files (%),acquirer overlap: Enel's groups where the firm files (%),"large group (partner, not target)",EU high-risk supplier rule (inverters/PCS)
-TOYOTA MOTOR,Toyota (with PPES),Visionary,0.89,172.68,70.67,83.0,57.0,5.0,14.0,56.0,10.0,True,—
-HUAWEI,Huawei,Visionary,0.77,147.55,70.2,51.0,46.0,59.0,3.0,58.0,7.0,True,applies (China)
-LG,LG,Leader,0.49,137.74,71.96,76.0,88.0,65.0,0.0,30.0,7.0,True,—
-SUNGROW,Sungrow,Leader,0.81,119.95,76.46,48.0,37.0,48.0,8.0,40.0,6.0,True,applies (China)
-SIEMENS,Siemens,Visionary,0.57,110.99,70.57,29.0,12.0,17.0,37.0,40.0,14.0,True,—
-ESS TECH,ESS Tech,Challenger,0.76,93.03,85.19,0.0,87.0,0.0,100.0,40.0,3.0,False,—
-PANASONIC,Panasonic,Challenger,0.77,74.83,74.49,57.0,71.0,36.0,21.0,40.0,7.0,True,—
-DALIAN RONGKE POWER,Rongke Power,Niche player,0.94,51.04,68.2,17.0,100.0,0.0,100.0,33.0,2.0,False,—
-LOTTE,Lotte Chemical,Niche player,0.98,46.68,66.0,0.0,100.0,0.0,100.0,12.0,1.0,True,—
-SUMITOMO ELECTRIC,Sumitomo Electric,Challenger,1.0,45.52,81.91,5.0,95.0,11.0,89.0,22.0,4.0,True,applies (China)
+,name,category (Step 5),P(category),future score,present score,"grid services (control, V2G, BMS)","BESS (systems, safety)",power conversion,long duration (> 6 h),target overlap: firm's CPC groups where Enel files (%),acquirer overlap: Enel's groups where the firm files (%),"large group (partner, not target)",EU funding rule on high-risk inverters/PCS
+TOYOTA MOTOR,Toyota (with PPES),Visionary,0.89,28.38,70.67,83.0,57.0,5.0,14.0,56.0,10.0,True,—
+LG,LG,Leader,0.53,22.04,71.96,76.0,88.0,65.0,0.0,30.0,7.0,True,—
+HUAWEI,Huawei,Visionary,0.77,18.37,70.2,51.0,46.0,59.0,3.0,58.0,7.0,True,applies (China)
+SIEMENS,Siemens,Visionary,0.68,16.35,70.57,29.0,12.0,17.0,37.0,40.0,14.0,True,—
+SUNGROW,Sungrow,Leader,0.5,15.1,76.46,48.0,37.0,48.0,8.0,40.0,6.0,True,applies (China)
+ESS TECH,ESS Tech,Challenger,0.63,14.74,85.19,0.0,87.0,0.0,100.0,40.0,3.0,False,—
+LOTTE,Lotte Chemical,Niche player,0.86,13.21,66.0,0.0,100.0,0.0,100.0,12.0,1.0,True,—
+DALIAN RONGKE POWER,Rongke Power,Niche player,0.94,12.53,68.2,17.0,100.0,0.0,100.0,33.0,2.0,False,applies (China)
+PANASONIC,Panasonic,Challenger,0.9,12.51,74.49,57.0,71.0,36.0,21.0,40.0,7.0,True,—
+SUMITOMO ELECTRIC,Sumitomo Electric,Challenger,1.0,11.47,81.91,5.0,95.0,11.0,89.0,22.0,4.0,True,—
