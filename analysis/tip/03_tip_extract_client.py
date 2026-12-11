@@ -31,7 +31,7 @@ def main():
         names = q(f"""SELECT p.psn_name, p.person_ctry_code, COUNT(DISTINCT a.docdb_family_id) AS families
                       FROM tls206_person p JOIN tls207_pers_appln pa ON pa.person_id = p.person_id AND pa.applt_seq_nr > 0
                       JOIN tls201_appln a ON a.appln_id = pa.appln_id
-                      WHERE REGEXP_CONTAINS(p.psn_name, r'{PATTERN}') AND p.psn_sector LIKE '%COMPANY%'
+                      WHERE REGEXP_CONTAINS(p.psn_name, r'{PATTERN}') AND NOT REGEXP_CONTAINS(p.psn_name, r'^ENEL-PC') AND p.psn_sector LIKE '%COMPANY%'
                       GROUP BY 1, 2 ORDER BY 3 DESC""")
         names.to_csv(OUT / "client_names.csv", index=False)
         log("names", len(names))
@@ -41,7 +41,7 @@ def main():
                      FROM tls206_person p JOIN tls207_pers_appln pa ON pa.person_id = p.person_id AND pa.applt_seq_nr > 0
                      JOIN tls201_appln a ON a.appln_id = pa.appln_id
                      LEFT JOIN tls224_appln_cpc c ON c.appln_id = a.appln_id
-                     WHERE REGEXP_CONTAINS(p.psn_name, r'{PATTERN}') AND p.psn_sector LIKE '%COMPANY%'
+                     WHERE REGEXP_CONTAINS(p.psn_name, r'{PATTERN}') AND NOT REGEXP_CONTAINS(p.psn_name, r'^ENEL-PC') AND p.psn_sector LIKE '%COMPANY%'
                      GROUP BY 1""")
         fams.to_csv(OUT / "client_families.csv", index=False)
         log("families", len(fams))
