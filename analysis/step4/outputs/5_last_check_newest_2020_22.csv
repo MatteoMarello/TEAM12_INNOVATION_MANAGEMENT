@@ -1,0 +1,13 @@
+score,AP,ROC AUC,precision top 10%,lift top 10%
+random forest,0.255,0.641,0.313,1.99
+XGBoost,0.254,0.641,0.31,1.971
+logistic regression,0.235,0.627,0.274,1.742
+SVM (calibrated),0.222,0.585,0.286,1.822
+originality,0.193,0.582,0.219,1.395
+closeness to science (NPL),0.188,0.563,0.248,1.581
+backward citations,0.185,0.556,0.204,1.302
+family size at publication,0.169,0.52,0.207,1.32
+team size,0.162,0.527,0.157,0.998
+chance,0.16,0.499,0.157,0.998
+new CPC pair,0.159,0.508,0.172,1.097
+text novelty,0.142,0.458,0.123,0.781

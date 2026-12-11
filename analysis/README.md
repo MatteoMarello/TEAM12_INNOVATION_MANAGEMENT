@@ -1,7 +1,7 @@
-# Steps 1–3 · analysis
+# Steps 1–6 · analysis
 
-Code and aggregated results of Steps 1–3 of the Team 12 project (utility-scale electricity storage, client Enel).
-Method, choices and results: [`docs/STEPS_1_3.md`](../docs/STEPS_1_3.md). Each step folder has its own README with the main results.
+Code and aggregated results of Steps 1–6 of the Team 12 project (utility-scale electricity storage, client Enel).
+Method, choices and results: [`docs/STEPS_1_3.md`](../docs/STEPS_1_3.md) and [`docs/STEPS_4_6.md`](../docs/STEPS_4_6.md). Each step folder has its own README with the main results.
 
 ```
 analysis/
@@ -16,10 +16,13 @@ analysis/
 ├── step1/         01_step1_sector_description.ipynb (+ .py source) · outputs/
 ├── step2/         02_step2_competitive_landscape.ipynb · s2v2.py · PEST.md · outputs/
 ├── step3/         03_step3_present_value.ipynb · s3.py · outputs/
+├── step4/         04_step4_future_value.ipynb · s4.py · outputs/   (future score, back-test)
+├── step5/         05_step5_magic_quadrant.ipynb · outputs/
+├── step6/         06_step6_recommendation.ipynb · outputs/
 └── data_private/  NOT in the repository: PATSTAT exports (titles, abstracts, personal names)
 ```
 
-**Run order:** step1 → step2 → step3. Each notebook is pure pandas and runs in about a minute once
+**Run order:** step1 → step2 → step3 → step4 → step5 → step6 (step4 also needs `data_private/s4/` from `tip/02_tip_extract_s4.py` and `tip/03_tip_extract_client.py`). Each notebook is pure pandas and runs in about a minute once
 `data_private/` holds the TIP exports (`apps`, `persons`, `fcit`, `xi`, `citing_applicants`, `wipo`, `benchmark_*`)
 and the Step 0 file `step0_primary_min.csv.gz`. The `.py` files are the notebooks' sources (jupytext percent format).
 

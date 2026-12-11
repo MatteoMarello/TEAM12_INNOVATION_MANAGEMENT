@@ -1,0 +1,79 @@
+{
+ "best_model": "logistic regression",
+ "best_single_ingredient": "team size",
+ "test_AP": {
+  "logistic regression": 0.248,
+  "random forest": 0.229,
+  "XGBoost": 0.221,
+  "SVM (calibrated)": 0.219,
+  "team size": 0.199,
+  "closeness to science (NPL)": 0.198,
+  "originality": 0.19,
+  "backward citations": 0.183,
+  "family size at publication": 0.18,
+  "text novelty": 0.174,
+  "chance": 0.17,
+  "new CPC pair": 0.169
+ },
+ "test_base_rate": 0.165,
+ "ap_gain_90ci": [
+  0.034,
+  0.063
+ ],
+ "newest_check_AP": {
+  "random forest": 0.255,
+  "XGBoost": 0.254,
+  "logistic regression": 0.235,
+  "SVM (calibrated)": 0.222,
+  "originality": 0.193,
+  "closeness to science (NPL)": 0.188,
+  "backward citations": 0.185,
+  "family size at publication": 0.169,
+  "team size": 0.162,
+  "chance": 0.16,
+  "new CPC pair": 0.159,
+  "text novelty": 0.142
+ },
+ "newest_base_rate": 0.157,
+ "backtest_firms_per_freeze": {
+  "2014": 50,
+  "2015": 48,
+  "2016": 52,
+  "2017": 54,
+  "2018": 68
+ },
+ "chosen_score": "rule-based recipe",
+ "backtest_chance_95": {
+  "1 later quality": 0.13,
+  "2 five-year citations": 0.1,
+  "3 later activity": 0.11
+ },
+ "backtest_mean_rho": {
+  "rule-based recipe": 0.28,
+  "model: mean": 0.25,
+  "baseline: originality": 0.24,
+  "baseline: past highly cited share": 0.23,
+  "model: top-decile share": 0.17,
+  "model: top-3 mean": 0.15,
+  "baseline: family size at publication": 0.1,
+  "model: sum": 0.0,
+  "baseline: patent count": -0.13
+ },
+ "last_check_firms": {
+  "the ten firms of the quadrant": 0.78,
+  "all companies with >= 10 newest families": 0.3
+ },
+ "future_score": {
+  "Toyota (with PPES)": 172.7,
+  "Huawei": 147.5,
+  "LG": 137.7,
+  "Sungrow": 120.0,
+  "Siemens": 111.0,
+  "ESS Tech": 93.0,
+  "Panasonic": 74.8,
+  "Rongke Power": 51.0,
+  "Lotte Chemical": 46.7,
+  "Sumitomo Electric": 45.5
+ },
+ "spearman_present_future": -0.03
+}

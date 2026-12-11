@@ -1,0 +1,20 @@
+,mean |SHAP|,direction (corr. value–SHAP),logit coefficient (standardised)
+family_size_pub,0.273,0.799,0.349
+n_inventors,0.184,0.324,0.145
+backward_npl,0.171,0.494,0.147
+recent_prior_art,0.156,0.879,0.227
+n_groups,0.145,0.835,0.261
+originality,0.129,-0.01,-0.106
+text_novelty,0.128,-0.137,0.04
+hot_growth,0.127,0.029,-0.057
+backward_pat,0.102,0.815,0.25
+n_applicants,0.091,0.832,0.109
+xy_share,0.058,0.104,-0.005
+academic,0.053,0.802,0.083
+pct_pub,0.045,-0.951,-0.163
+search_report,0.027,-0.884,-0.069
+new_pair,0.023,-0.943,-0.077
+young_group,0.019,-0.921,-0.011
+n_subclasses,0.015,0.171,-0.065
+new_pair_far,0.003,-0.756,0.005
+hot_group,0.001,0.752,0.122

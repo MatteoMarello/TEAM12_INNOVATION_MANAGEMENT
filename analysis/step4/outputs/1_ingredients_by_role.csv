@@ -1,0 +1,20 @@
+,train,test,newest,latest,missing before filling (%)
+n_inventors,3.22,4.59,5.96,7.1,0.0
+n_applicants,1.64,1.39,1.42,1.45,0.0
+academic,0.22,0.33,0.28,0.27,0.0
+family_size_pub,1.77,1.35,1.2,1.04,0.0
+pct_pub,0.3,0.15,0.09,0.04,0.0
+backward_pat,5.81,5.2,5.58,2.71,37.0
+backward_npl,0.77,0.73,0.92,0.4,77.0
+originality,0.5,0.54,0.59,0.31,39.0
+recent_prior_art,0.52,0.65,0.65,0.34,37.0
+xy_share,0.25,0.25,0.22,0.1,44.0
+search_report,0.59,0.79,0.83,0.43,0.0
+new_pair,0.16,0.14,0.13,0.11,0.0
+new_pair_far,0.1,0.08,0.08,0.07,0.0
+n_groups,2.04,2.25,2.61,2.8,0.0
+n_subclasses,1.33,1.56,1.74,1.9,0.0
+hot_growth,0.26,0.44,0.46,0.58,0.0
+hot_group,0.08,0.11,0.22,0.37,0.0
+young_group,0.06,0.05,0.04,0.04,0.0
+text_novelty,0.86,0.85,0.84,0.83,0.0

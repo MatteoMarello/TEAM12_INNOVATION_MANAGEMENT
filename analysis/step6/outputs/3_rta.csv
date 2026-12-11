@@ -1,0 +1,16 @@
+segment,Toyota (with PPES),LG,Siemens,ESS Tech,sector families 2015-22
+EV charging & V2G,7.63,0.37,0.64,0.0,1174
+Sodium & other non-lithium batteries,2.41,0.0,0.76,0.0,248
+Hydrogen / power-to-X,1.42,0.0,2.39,0.0,632
+Battery energy storage (any chemistry),1.4,2.1,0.49,1.96,8085
+Flow batteries,1.17,3.9,0.91,5.47,3314
+Grid control & energy management,1.01,0.5,0.57,0.0,8592
+Battery management & state estimation,0.97,1.63,0.82,0.0,926
+Safety & thermal management,0.58,0.0,0.0,0.0,514
+"Power conversion (PCS, inverters)",0.32,0.87,0.82,0.1,3700
+Compressed / liquid air,0.0,0.0,0.38,0.0,1478
+Lithium-ion batteries,0.0,0.0,0.33,0.0,567
+Pumped hydro,0.0,0.0,0.0,0.0,951
+Mechanical: flywheel & gravity,0.0,0.0,0.54,0.0,705
+Supercapacitors,0.0,0.0,0.34,0.0,549
+Thermal & Carnot batteries,0.0,0.0,5.26,0.0,719

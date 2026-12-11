@@ -1,0 +1,10 @@
+,Spearman with the chosen score,top 3 under this variant
+model: logistic regression,0.93,"Toyota (with PPES), LG, Huawei"
+model: SVM (calibrated),0.32,"Toyota (with PPES), Siemens, Panasonic"
+model: random forest,0.79,"Toyota (with PPES), LG, Huawei"
+model: XGBoost,0.88,"Toyota (with PPES), LG, Huawei"
+target: year-only cohort (tutorial),0.89,"Toyota (with PPES), Sungrow, Huawei"
+target: without self-citations,0.96,"Toyota (with PPES), LG, Huawei"
+years: latest 2023–2024,0.78,"Toyota (with PPES), Siemens, LG"
+rule-based recipe,1.0,"Toyota (with PPES), Huawei, LG"
+"prediction-based (model, chosen aggregation)",0.93,"Toyota (with PPES), LG, Huawei"

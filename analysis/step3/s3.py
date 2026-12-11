@@ -3,12 +3,11 @@
 Follows Prof. Ascione's tutorial 4 (`tutorial_4/40_present_value_score.ipynb`) and the textbook (ch. 8, "What is a
 patent worth?"): four Clarivate dimensions, each normalised, then combined. Adapted to our data:
   * unit: DOCDB family; firms = Step 2 v2 entities (corporate groups);
-  * window: priority years 2020-2023 (team decision). Citations and grants are still arriving for these
-    families, so every indicator that depends on time is compared **within its cohort** (textbook: "compare
-    applications of the same year, since recent ones are pending"; "divide by the average of patents of the
-    same field and year"), and a mature-window check (2016-2019) is reported;
-  * success is measured on all national applications (not EP only): 80% of the window's families are Chinese;
-  * influence excludes self-citations at group level (citing and cited family share an applicant entity);
+  * window: priority years 2015-2019 (revised 9 Dec 2026: mature patents, 5-year citations and decided grants;
+    2020-2022 are the newest filings of Step 4). Indicators that depend on time are still compared within their
+    cohort (priority year x main CPC subclass), as the textbook and tutorial 40 recommend;
+  * success is measured on all national applications (not EP only): most of the sector's families are Chinese;
+  * influence keeps self-citations, as tutorial 40 and the OECD do; the ranking without them is a robustness check;
   * uncertainty: Monte Carlo weights (Dirichlet) and a bootstrap over each firm's families give rank intervals.
 """
 import re

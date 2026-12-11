@@ -1,0 +1,17 @@
+{
+ "pick": "Toyota Motor (with PPES)",
+ "category": "Visionary (large group)",
+ "move": "co-development alliance, JV option 2029",
+ "fit_newest_shares_pct": {
+  "grid services (control, V2G, BMS)": 83.0,
+  "BESS (systems, safety)": 57.0,
+  "power conversion": 5.0,
+  "long duration (> 6 h)": 14.0
+ },
+ "overlap_pct": {
+  "target overlap: firm's CPC groups where Enel files (%)": 56.0,
+  "acquirer overlap: Enel's groups where the firm files (%)": 10.0
+ },
+ "enel_families": 255,
+ "enel_in_sector": 4
+}

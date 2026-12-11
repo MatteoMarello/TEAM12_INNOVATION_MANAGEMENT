@@ -1,0 +1,13 @@
+score,kind,AP,ROC AUC,precision top 10%,lift top 10%
+logistic regression,model,0.248,0.631,0.279,1.688
+random forest,model,0.229,0.614,0.257,1.554
+XGBoost,model,0.221,0.607,0.244,1.478
+SVM (calibrated),model,0.219,0.575,0.259,1.571
+team size,baseline (one ingredient),0.199,0.584,0.205,1.243
+closeness to science (NPL),baseline (one ingredient),0.198,0.563,0.25,1.512
+originality,baseline (one ingredient),0.19,0.555,0.2,1.21
+backward citations,baseline (one ingredient),0.183,0.535,0.2,1.21
+family size at publication,baseline (one ingredient),0.18,0.535,0.245,1.487
+text novelty,baseline (one ingredient),0.174,0.536,0.162,0.983
+chance,baseline,0.17,0.515,0.182,1.1
+new CPC pair,baseline (one ingredient),0.169,0.511,0.189,1.142
