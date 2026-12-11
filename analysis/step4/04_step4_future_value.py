@@ -171,11 +171,11 @@ drift.round(2)
 # grants (median 2.4 years later), EP search reports half a year later. Rule: keep the citations of publications that
 # appeared **within 12 months of the first publication**, without EXA and OPP. The same rule is applied to every year,
 # so the model sees in training the same kind of information it has for the newest filings. The `search_report` row shows
-# the one place where the rule is not enough: for 2023–2024 only about half of the families have citations yet (DOCDB
+# the one place where the rule is not enough: for 2023–2024 fewer than half of the families have citations yet (DOCDB
 # loads them later), against 0.74–0.85 in test and newest years. This is why the newest filings scored for the quadrant
 # are **2020–2022**, and 2023–2024 are only a robustness check.
 #
-# Other drifts (tutorial 50, 6.4): teams grow (3.8 → 5.8 inventors) and families at publication shrink (more Chinese
+# Other drifts (tutorial 50, 6.4): teams grow (3.2 inventors in the training years, 6.0 in the newest) and families at publication shrink (more Chinese
 # filings, fewer PCT requests); the model compares families only within cohorts (§3), and the firm comparison is made
 # within the same years, so a drift common to all firms does not change their order.
 #
